@@ -35,7 +35,7 @@ In the present study, the aim is to replicate and extend the results obtained by
 Raw data is stored on UPPMAX at `/proj/uppmax2026-1-61/Genome_Analysis/1_Zhang_2017/`.
 
 ## 5. Analyses and Software Pipeline
-```
+```mermaid
 graph TD
     %% Define Data Inputs
     DNA_Long[(Raw PacBio DNA)] --> Assembly
@@ -67,8 +67,53 @@ graph TD
     class DE final;
 ```
 
-## 6. Time Frame and Checkpoints
+## 6. Time Frame & Checkpoints
+
+| Date | Analysis / Task | Status / Note |
+| :--- | :--- | :--- |
+| **March 27** | Compulsory Seminar | *Completed*  |
+| **April 08** | Compulsory GitHub/Biology | *Completed*  |
+| **April 10** | Project plan | *Completed*  |
+| **April 15** | Genome assembly |  |
+| **April 16** | **Compulsory Genome assembly** | **Checkpoint**  |
+| **April 21** | Assembly evaluation |  |
+| **April 28** | **Compulsory Annotation** | **Checkpoint**  |
+| **May 05** | Comparative genomics |  |
+| **May 08** | RNA trimming |  |
+| **May 11** | **Compulsory RNA mapping** | **Checkpoint**  |
+| **May 13** | Read counting |  |
+| **May 19** | **Compulsory DE analysis** | **Checkpoint**  |
+| **May 22** | Final GitHub Wiki | **Deadline**  |
+| **May 26** | **Project presentations** | **Final**  |
 
 ## 7. Plan for Long Running Times
+* **Genome Assembly (`Canu`):** Estimated ~2.5 hours.
+
+* **Read Counting (`HTSeq`):** Estimated 2–7 hours.
+
+These analyses will not be run interactively. Instead, they will be submitted to the UPPMAX queue as batch jobs using `sbatch` scripts (reserving a maximum of 2 cores via `#SBATCH -c 2`). Scripts will be written and submitted at the end of a lab session to run overnight, ensuring the output is ready for the next working day.
 
 ## 8. Data Management Plan
+* **Raw Data:** Will never be duplicated or edited. Creation of symbolic links (`ln -s`) will be done from the local working directory that will refer to the actual raw data files stored on the course project directory.
+
+* **File Compressing:** Large files (FASTQ, SAM) will either be stored as compressed (`.gz`) or changed into binary (`.bam`) files through `SAMtools`.
+
+* **Directory Architecture:** There will be logical organization in organizing the code and data separately. The management of modular code for the R programming language and python will be done in the code directory so that it can look like what professionals do when trying to identify genetic mutations or doing meta-analysis.
+
+```
+genome_analyses/
+├── analyses/
+│   ├── 01_qc_and_trimming/
+│   ├── 02_assembly/
+│   ├── 03_annotation/
+│   └── 04_rna_mapping/
+├── code/
+│   ├── 01_fastqc.sh
+│   ├── 02_canu_assembly.sh
+│   └── 03_deseq2_analysis.R
+└── data/
+    ├── raw_data/ (symlinks to /proj/.../)
+    └── processed_data/
+```
+
+* **Version Control:** Bash scripts, R coding, markdown file documentation, among others, will be regularly added and committed to this GitHub account (`git add`, `git commit -m`, `git push origin main`).
