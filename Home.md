@@ -74,7 +74,7 @@ graph TD
 | **March 27** | Compulsory Seminar | *Completed*  |
 | **April 08** | Compulsory GitHub/Biology | *Completed*  |
 | **April 10** | Project plan | *Completed*  |
-| **April 15** | Genome assembly |  |
+| **April 15** | Genome assembly | *Completed* |
 | **April 16** | **Compulsory Genome assembly** | **Checkpoint**  |
 | **April 21** | Assembly evaluation |  |
 | **April 28** | **Compulsory Annotation** | **Checkpoint**  |
