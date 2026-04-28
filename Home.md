@@ -116,9 +116,9 @@ graph TD
 | **April 08** | Compulsory GitHub/Biology | *Completed*  |
 | **April 10** | Project plan | *Completed*  |
 | **April 15** | Genome assembly | *Completed* |
-| **April 16** | **Compulsory Genome assembly** | **Checkpoint**  |
+| **April 16** | **Compulsory Genome assembly** | **Checkpoint ✅**  |
 | **April 21** | Assembly evaluation | *Completed* |
-| **April 28** | **Compulsory Annotation** | **Checkpoint**  |
+| **April 28** | **Compulsory Annotation** | **Checkpoint ✅**  |
 | **May 05** | Comparative genomics |  |
 | **May 08** | RNA trimming |  |
 | **May 11** | **Compulsory RNA mapping** | **Checkpoint**  |
