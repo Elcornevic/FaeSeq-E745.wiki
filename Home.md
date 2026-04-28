@@ -28,42 +28,83 @@ In the present study, the aim is to replicate and extend the results obtained by
 * Heat-inactivated human serum (mimicking the bloodstream environment).
 
 ## 4. Type of Data
-* **Genomic DNA:** PacBio long reads (for primary assembly) and Illumina short reads (for assembly polishing/correction).
+* **Genomic DNA:** PacBio long reads (for primary assembly), Illumina short reads (for assembly polishing/correction), and Nanopore long reads (for alternative hybrid assembly comparison).
 
 * **Transcriptomic RNA:** Illumina short reads (RNA-seq).
+
+* **Tn-Seq Data:** Illumina short reads (for identifying essential serum-growth genes).
 
 Raw data is stored on UPPMAX at `/proj/uppmax2026-1-61/Genome_Analysis/1_Zhang_2017/`.
 
 ## 5. Analyses and Software Pipeline
 ```mermaid
 graph TD
-    %% Define Data Inputs
-    DNA_Long[(Raw PacBio DNA)] --> Assembly
-    DNA_Short[(Raw Illumina DNA)] --> QC_DNA
-    RNA_Short[(Raw Illumina RNA)] --> QC_RNA
+    %% Define Data Inputs (Basic)
+    PacBio[(Raw PacBio DNA)] --> Asm_Basic
+    RNA[(Raw RNA-Seq)] --> QC_RNA
 
-    %% Pre-processing & QC
-    QC_DNA[QC & Trimming<br/>FastQC, Trimmomatic] --> Polish
+    %% Define Data Inputs (Extra)
+    Illumina_DNA[(Raw Illumina DNA)] --> QC_DNA
+    Nanopore[(Raw Nanopore DNA)] --> Asm_Extra
+    TnSeq[(Raw Tn-Seq)] --> QC_Tn
+
+    %% --------------------------------
+    %% PREPROCESSING
+    %% --------------------------------
     QC_RNA[QC & Trimming<br/>FastQC, Trimmomatic] --> Map_RNA
+    QC_DNA[QC & Trimming<br/>FastQC, Trimmomatic] --> Asm_Extra
+    QC_DNA --> Map_DNA
+    QC_Tn[QC & Trimming] --> Map_Tn
 
-    %% Assembly & Annotation
-    Assembly[Genome Assembly<br/>Canu] --> Polish[Assembly Polishing<br/>BWA, SAMtools]
-    Polish --> Eval[Assembly Evaluation<br/>QUAST, BUSCO, MUMmerplot]
-    Eval --> Annotate[Genome Annotation<br/>Prokka]
-
-    %% Transcriptomics
-    Eval --> Map_RNA[RNA Read Mapping<br/>BWA]
-    Map_RNA --> Count[Read Counting<br/>HTSeq]
-    Annotate --> Count
-    Count --> DE[Differential Expression<br/>DESeq2]
-
-    %% Styling 
-    classDef input fill:#f9f2f4,stroke:#c7254e,stroke-width:2px;
-    classDef process fill:#e2f0d9,stroke:#548235,stroke-width:2px;
-    classDef final fill:#deebf7,stroke:#2e75b6,stroke-width:2px;
+    %% --------------------------------
+    %% ASSEMBLY & EVALUATION
+    %% --------------------------------
+    Asm_Basic[Basic Assembly<br/>Canu] --> Eval_Basic[Basic Evaluation<br/>QUAST, BUSCO, MUMmerplot]
+    Asm_Extra[Extra Assembly<br/>SPAdes / Flye] --> Eval_Extra[Extra Evaluation]
     
-    class DNA_Long,DNA_Short,RNA_Short input;
-    class QC_DNA,QC_RNA,Assembly,Polish,Eval,Annotate,Map_RNA,Count process;
+    Eval_Basic --> Annot_Basic[Basic Annotation<br/>Prokka]
+    Eval_Basic --> Synteny[Synteny Comparison<br/>BLAST, ACT]
+    Eval_Basic --> Plasmid[Plasmid Identification]
+
+    %% --------------------------------
+    %% ANNOTATION & DOWNSTREAM
+    %% --------------------------------
+    Annot_Basic --> Annot_Ref[Annotation Refinement<br/>EggNOG-mapper]
+    Annot_Basic --> AMR[Evaluate Antibiotic Resistance]
+    
+    %% --------------------------------
+    %% SNP CALLING (Extra)
+    %% --------------------------------
+    Eval_Basic --> Map_DNA[Map Illumina to Assembly<br/>BWA]
+    Map_DNA --> SNP[SNP Calling<br/>BCFtools]
+
+    %% --------------------------------
+    %% TRANSCRIPTOMICS (Basic)
+    %% --------------------------------
+    Eval_Basic --> Map_RNA[RNA Read Mapping<br/>BWA]
+    Map_RNA --> Count_RNA[Read Counting<br/>HTSeq]
+    Annot_Basic --> Count_RNA
+    Count_RNA --> DE[Differential Expression<br/>DESeq2]
+
+    %% --------------------------------
+    %% TN-SEQ (Extra)
+    %% --------------------------------
+    Eval_Basic --> Map_Tn[Tn-Seq Read Mapping]
+    Map_Tn --> Essential[Identify Essential Genes in Serum]
+
+    %% --------------------------------
+    %% STYLING
+    %% --------------------------------
+    classDef basic_input fill:#f9f2f4,stroke:#c7254e,stroke-width:2px;
+    classDef extra_input fill:#fcf8e3,stroke:#8a6d3b,stroke-width:2px;
+    classDef basic_proc fill:#e2f0d9,stroke:#548235,stroke-width:2px;
+    classDef extra_proc fill:#d9edf7,stroke:#31708f,stroke-width:2px;
+    classDef final fill:#e4d7f5,stroke:#673ab7,stroke-width:2px;
+
+    class PacBio,RNA basic_input;
+    class Illumina_DNA,Nanopore,TnSeq extra_input;
+    class Asm_Basic,Eval_Basic,Annot_Basic,QC_RNA,Map_RNA,Count_RNA,Synteny basic_proc;
+    class QC_DNA,Asm_Extra,Eval_Extra,QC_Tn,Map_Tn,Map_DNA,SNP,Plasmid,AMR,Annot_Ref,Essential extra_proc;
     class DE final;
 ```
 
@@ -76,7 +117,7 @@ graph TD
 | **April 10** | Project plan | *Completed*  |
 | **April 15** | Genome assembly | *Completed* |
 | **April 16** | **Compulsory Genome assembly** | **Checkpoint**  |
-| **April 21** | Assembly evaluation |  |
+| **April 21** | Assembly evaluation | *Completed* |
 | **April 28** | **Compulsory Annotation** | **Checkpoint**  |
 | **May 05** | Comparative genomics |  |
 | **May 08** | RNA trimming |  |
@@ -91,7 +132,9 @@ graph TD
 
 * **Read Counting (`HTSeq`):** Estimated 2–7 hours.
 
-These analyses will not be run interactively. Instead, they will be submitted to the UPPMAX queue as batch jobs using `sbatch` scripts (reserving a maximum of 2 cores via `#SBATCH -c 2`). Scripts will be written and submitted at the end of a lab session to run overnight, ensuring the output is ready for the next working day.
+* **Annotation Refinement (`eggNOGmapper`)**: Estimated ~13 hours.
+
+These analyses will not be run interactively. Instead, they will be submitted to the UPPMAX queue as batch jobs using `sbatch` scripts (reserving a maximum of 2 cores via `#SBATCH -c 4`). Scripts will be written and submitted at the end of a lab session to run overnight, ensuring the output is ready for the next working day.
 
 ## 8. Data Management Plan
 * **Raw Data:** Will never be duplicated or edited. Creation of symbolic links (`ln -s`) will be done from the local working directory that will refer to the actual raw data files stored on the course project directory.
