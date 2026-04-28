@@ -59,7 +59,7 @@ graph TD
     %% --------------------------------
     %% ASSEMBLY & EVALUATION
     %% --------------------------------
-    Asm_Basic[Basic Assembly<br/>Canu] --> Eval_Basic[Assembly Evaluation<br/>QUAST, BUSCO, MUMmerplot]
+    Asm_Basic[Genome Assembly<br/>Canu] --> Eval_Basic[Assembly Evaluation<br/>QUAST, BUSCO, MUMmerplot]
     Asm_Extra[Extra Assembly<br/>SPAdes / Flye] --> Eval_Extra[Extra Evaluation]
     
     Eval_Basic --> Annot_Basic[Basic Annotation<br/>Prokka]
