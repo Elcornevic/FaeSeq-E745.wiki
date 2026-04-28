@@ -62,7 +62,7 @@ graph TD
     Asm_Basic[Genome Assembly<br/>Canu] --> Eval_Basic[Assembly Evaluation<br/>QUAST, BUSCO, MUMmerplot]
     Asm_Extra[Extra Assembly<br/>SPAdes / Flye] --> Eval_Extra[Extra Evaluation]
     
-    Eval_Basic --> Annot_Basic[Basic Annotation<br/>Prokka]
+    Eval_Basic --> Annot_Basic[Genome Annotation<br/>Prokka]
     Eval_Basic --> Synteny[Synteny Comparison<br/>BLAST, ACT]
     Eval_Basic --> Plasmid[Plasmid Identification]
 
