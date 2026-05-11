@@ -159,7 +159,7 @@ genome_analyses/
 │           ├── e745_R2_paired.fq.gz
 │           ├── e745_R2_unpaired.fq.gz
 │           ├── e745_trim.5155063.out
-│           ├── fastqc_results
+│           ├── fastqc_results/
 │               ├── e745_R1_paired_fastqc.html
 │               ├── e745_R1_paired_fastqc.zip
 │               ├── e745_R2_paired_fastqc.html
