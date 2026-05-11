@@ -146,10 +146,33 @@ These analyses will not be run interactively. Instead, they will be submitted to
 ```
 genome_analyses/
 ├── analyses/
-│   ├── 01_qc_and_trimming/
+│   ├── 01_preprocessing/
+│       ├── illumina_qc/
+│           ├── raw/
+│               ├── E745-1.L500_SZAXPI015146-56_1_clean_fastqc.html
+│               ├── E745-1.L500_SZAXPI015146-56_1_clean_fastqc.zip
+│               ├── E745-1.L500_SZAXPI015146-56_2_clean_fastqc.html
+│               ├── E745-1.L500_SZAXPI015146-56_2_clean_fastqc.zip
+│       ├── illumina_trimmed/
+│           ├── e745_R1_paired.fq.gz
+│           ├── e745_R1_unpaired.fq.gz
+│           ├── e745_R2_paired.fq.gz
+│           ├── e745_R2_unpaired.fq.gz
+│           ├── e745_trim.5155063.out
+│           ├── fastqc_results
+│               ├── e745_R1_paired_fastqc.html
+│               ├── e745_R1_paired_fastqc.zip
+│               ├── e745_R2_paired_fastqc.html
+│               ├── e745_R2_paired_fastqc.zip
+│           ├── run_trimmomatic.sh
 │   ├── 02_assembly/
+│       ├── e745_assembly/
+│       ├── e745_canu.4930207.out
+│       ├── evaluation/
+│       ├── run_canu.sh
 │   ├── 03_annotation/
-│   └── 04_rna_mapping/
+│   └── 04_mapping/
+│   └── 05_rnaseq/
 ├── code/
 │   ├── 01_fastqc.sh
 │   ├── 02_canu_assembly.sh
