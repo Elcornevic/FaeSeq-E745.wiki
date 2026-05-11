@@ -122,8 +122,8 @@ graph TD
 | **May 05** | Comparative genomics | *Completed* |
 | **May 08** | RNA trimming | *Completed* |
 | **May 11** | **Compulsory RNA mapping** | **Checkpoint ✅**  |
-| **May 13** | Read counting |  |
-| **May 19** | **Compulsory DE analysis** | **Checkpoint**  |
+| **May 13** | Read counting | *Completed* |
+| **May 19** | **Compulsory DE analysis** | **Checkpoint ✅**  |
 | **May 22** | Final GitHub Wiki | **Deadline**  |
 | **May 26** | **Project presentations** | **Final**  |
 
