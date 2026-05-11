@@ -119,9 +119,9 @@ graph TD
 | **April 16** | **Compulsory Genome assembly** | **Checkpoint ✅**  |
 | **April 21** | Assembly evaluation | *Completed* |
 | **April 28** | **Compulsory Annotation** | **Checkpoint ✅**  |
-| **May 05** | Comparative genomics |  |
-| **May 08** | RNA trimming |  |
-| **May 11** | **Compulsory RNA mapping** | **Checkpoint**  |
+| **May 05** | Comparative genomics | *Completed* |
+| **May 08** | RNA trimming | *Completed* |
+| **May 11** | **Compulsory RNA mapping** | **Checkpoint ✅**  |
 | **May 13** | Read counting |  |
 | **May 19** | **Compulsory DE analysis** | **Checkpoint**  |
 | **May 22** | Final GitHub Wiki | **Deadline**  |
