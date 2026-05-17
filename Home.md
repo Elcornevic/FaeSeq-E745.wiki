@@ -89,8 +89,8 @@ graph TD
     %% --------------------------------
     %% TN-SEQ (Extra)
     %% --------------------------------
-    Eval_Basic --> Map_Tn[Tn-Seq Read Mapping]
-    Map_Tn --> Essential[Identify Essential Genes in Serum]
+    Eval_Basic --> Map_Tn[Tn-Seq Read Mapping<br/>BWA]
+    Map_Tn --> Essential[Identify Essential Genes in Serum<br/>featureCounts]
 
     %% --------------------------------
     %% STYLING
