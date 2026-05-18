@@ -70,7 +70,7 @@ graph TD
     %% ANNOTATION & DOWNSTREAM
     %% --------------------------------
     Annot_Basic --> Annot_Ref[Annotation Refinement<br/>EggNOG-mapper]
-    Annot_Basic --> AMR[Evaluate Antibiotic Resistance]
+    Annot_Basic --> AMR[Evaluate Antibiotic Resistance<br/>ResFinder]
     
     %% --------------------------------
     %% SNP CALLING (Extra)
