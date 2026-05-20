@@ -76,7 +76,7 @@ graph TD
     %% SNP CALLING (Extra)
     %% --------------------------------
     Eval_Basic --> Map_DNA[Map Illumina to Assembly<br/>BWA]
-    Map_DNA --> SNP[SNP Calling<br/>BCFtools]
+    Map_DNA --> SNP[SNP Calling<br/>BCFtools, IGV]
 
     %% --------------------------------
     %% TRANSCRIPTOMICS (Basic)
