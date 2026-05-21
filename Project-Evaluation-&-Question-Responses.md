@@ -14,18 +14,22 @@ The fails/warnings that come up in the FastQC analysis are created due to standa
 
 These types of artifacts may seriously interfere with downstream bioinformatics pipelines. Low-quality bases may be interpreted as biological mutations, thus resulting in a false-positive high rate of SNP identification. Additionally, presence of adapters without trimming may interfere with assembly procedures, producing gaps between contigs or inability to map to a reference genome. This was the main reason why I had to trim the reads with Trimmomatic, since quality degradation was highly pronounced for the 3'-ends of the reverse reads.
 
-### [cite_start]Reads Preprocessing [cite: 7]
-**3. [cite_start]How many reads have been discarded after trimming? [cite: 8]**
-[Insert the exact number or percentage of reads dropped from your Trimmomatic log].
+### Reads Preprocessing
+**3. How many reads have been discarded after trimming?**<br/>
+Out of the total of 1,666,667 pairs that were initially read, 701 pairs (0.04%) were entirely removed due to failure by both reads in meeting the quality criteria. In addition to this, 70,562 reverse reads were removed (the forward reads survived, constituting 4.23%), while 444 forward reads were removed (the reverse reads survived, constituting 0.03%). In essence, the vast majority of the data were kept, which amounted to 1,594,960 pairs.
 
-**4. [cite_start]How can this affect your future analyses and results? [cite: 9]**
-Discarding low-quality reads and adapters significantly improves the contiguity of *de novo* assemblies and drastically reduces background noise and false positives in downstream SNP calling and differential expression mapping.
+**4. How can this affect your future analyses and results?**<br/>
+It is important to filter out such poor bases and sequences because doing so will prevent the assembler like SPAdes from creating false contigs, adding artificial errors to the sequence, or breaking at incorrect places when constructing an assembly graph. For alignment purposes, filtering out that bases makes sure that the sequence is aligned to the correct location on the genome.
 
-**5. [cite_start]How is the quality of your data after trimming? [cite: 10]**
-[Insert brief observation, e.g., The FastQC report post-trimming confirmed that all adapter contamination was removed and average Phred scores remained above 30 across the entire read length.]
+**5. How is the quality of your data after trimming?**<br/>
+The post-trimming quality of the data is very strong. The application of Trimmomatic to the sequence has ensured that the falling quality at the end of the 3' sequences, which was very obvious in the case of the reverse reads, has been successfully removed.
 
-**6. [cite_start]What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why? [cite: 11]**
-[Example: I used SLIDINGWINDOW:4:20 and LEADING:3 TRAILING:3. A Phred score of 20 ensures 99% base call accuracy, which is a standard and robust threshold to maintain high-quality data without aggressively discarding too many reads.]
+**6. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?**<br/>
+The parameters selected were `SLIDINGWINDOW:4:15` and `MINLEN:36` (without any mention of `LEADING` or `TRAILING`).
+
+With `SLIDINGWINDOW:4:15`, the program will move a sliding window across the sequence with 4 bases at a time. At the end of the sequence, the program will trim away the trailing bases from that point onwards where the average quality falls below 15 (around 96.8% accuracy of base calls). This is an optimal value that allows for removal of low-quality ends of sequences without discarding too much data (95.70% of pairs retained).
+
+`MINLEN:36` ensures that all trimmed sequences with less than 36 bases are entirely removed from consideration. Short reads will lead to ambiguous mapping on the reference genome and result in spurious branches.
 
 ### [cite_start]Genome and Metagenome Assembly [cite: 12]
 **7. [cite_start]What information can you get from the plots and reports given by the assembler? [cite: 13]**
