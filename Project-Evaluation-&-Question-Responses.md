@@ -46,18 +46,24 @@ In this case, the obtained result is completely consistent with this expectation
 **10. Do you expect the same result between different assemblers, for the same data? If you tried different assemblers, what differences do you see?**<br/>
 No, different assemblers would not yield identical outcomes with the very same data. Each assembler employs a distinct algorithm (such as the Overlap-Layout-Consensus or De Bruijn graph approach) and different levels of stringency in regard to error correction and repeat resolution.
 
-For instance, the aforementioned PacBio assembly demonstrated the remarkable N50 of 2.76 Mb obtained in only 10 contigs. Should the analysis have been done with a short-read assembler (SPAdes or SOAPdenovo without PacBio data), the output would look entirely differently, yielding many more pieces of DNA. The reason is that a short-read assembler cannot jump the gaps within the repeat region (i.e., insertion sequences around the vanHAX transposon), while a long-read assembler does not have this problem.
+For instance, the aforementioned PacBio assembly demonstrated the remarkable N50 of 2.76 Mb obtained in only 10 contigs. Should the analysis have been done with a short-read assembler (SPAdes or SOAPdenovo without PacBio data), the output would look entirely differently, yielding many more pieces of DNA. The reason is that a short-read assembler cannot jump the gaps within the repeat region (i.e., insertion sequences around the _vanHAX_ transposon), while a long-read assembler does not have this problem.
 
-**11. What are the k-mers? [cite_start]What are the problems and benefits of choosing a small or a large k-mer? [cite: 18]**
-K-mers are substrings of length *k* generated from sequence reads. 
-* **Small k-mers:** Benefit from connecting regions with lower sequencing coverage, but problematically collapse repetitive regions, causing tangled graphs.
-* **Large k-mers:** Resolve longer repeats and create highly contiguous graphs, but require very high and uniform sequencing coverage to prevent broken links.
+**11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?**<br/>
+K-mers are defined as strings of length _k_ derived from the sequence reads. Assemblers such as SPAdes employ them to create De Bruijn graphs.
 
-**12. Some assemblers can include a read-correction step before doing the assembly. [cite_start]What is this step doing? [cite: 19]**
-It aligns reads against each other to identify and correct systematic sequencing errors (like indels common in raw PacBio/Nanopore data) before building the De Bruijn or overlap graph, preventing artificial graph branching.
+* **Small K-mers:** 
+  * _Benefit:_ They are highly sensitive and can join together those parts of the genome that have been poorly covered by sequencing.
+  * _Problem:_ They tend to collapse repetitive areas easily (where repeats exceed _k_ in length) since they will form a highly branched graph that will break into many small contigs.
 
-### [cite_start]Assembly Evaluation [cite: 20]
-**13. How does your assembly compare with the reference assembly? [cite_start]What could have caused the differences? [cite: 21]**
+* **Large K-mers:** 
+  * _Benefit:_ They make a superb job in joining long repetitive areas and, therefore, produce a much more contiguous graph.
+  * _Problem:_ They need to be accompanied by very high and uniform coverage of the genome by sequencing data.
+
+**12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**<br/>
+The read-correction stage compares the raw reads to one another to detect and fix systematic sequencing errors prior to constructing the graph. For instance, long-read sequences from PacBio and Nanopore technologies contain a large number of indels (random insertions and deletions). This ensures that no erroneous bubble nodes arise during construction of the graph, which otherwise would create more fragments of the genome assembly.
+
+### Assembly Evaluation
+**13. How does your assembly compare with the reference assembly? What could have caused the differences?**<br/>
 [Check your QUAST or MUMmerplot output. E.g., The assembly size (~2.73 Mb) is highly comparable to the Aus0004 reference. Differences are primarily caused by strain-specific mobile elements, structural variations (inversions), and acquired plasmids.]
 
 **14. [cite_start]Do you think your assembly is better/worse than the public one? [cite: 22]**
