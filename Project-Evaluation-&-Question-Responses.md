@@ -31,18 +31,22 @@ With `SLIDINGWINDOW:4:15`, the program will move a sliding window across the seq
 
 `MINLEN:36` ensures that all trimmed sequences with less than 36 bases are entirely removed from consideration. Short reads will lead to ambiguous mapping on the reference genome and result in spurious branches.
 
-### [cite_start]Genome and Metagenome Assembly [cite: 12]
-**7. [cite_start]What information can you get from the plots and reports given by the assembler? [cite: 13]**
-Reports (like from QUAST) provide total assembly length, the number of contigs, GC content, N50 (a measure of contiguity), and the size of the largest contig.
+### Genome and Metagenome Assembly
+**7. What information can you get from the plots and reports given by the assembler?**<br/>
+The QUAST report gives the vital metrics for calculating the contiguity, size, and quality of the assembly. In particular, the metrics provided are the total number of contigs (10), the total assembly length (3,115,034 bp), the size of the largest contig (2,762,475 bp), GC content (37.80%), and N50 (2,762,475 bp). This information allows to ascertain the level of fragmentation or contiguity of the assembly.
 
-**8. [cite_start]What intermediate steps generate informative output about the assembly? [cite: 14]**
-The assembly graph files (like `.gfa` or `.fastg`) generated before final contig resolution are highly informative. When visualized in Bandage, they reveal tangles caused by repetitive elements and show whether plasmids are circularized.
+**8. What intermediate steps generate informative output about the assembly?**<br/>
+Creation of these graphs of assemblies (in formats like .`fastg` for SPAdes or `.gfa` for Flye) is an extremely informative stage before the final set of contigs is obtained. While the assembler constructs the final set of contigs, it first constructs these graphs, indicating the connectivity between the sequences. Visualization of the intermediary graphs (by programs like Bandage) provides insight into the biological complexities of the sequence, including repetitive regions, such as insertion sequences, which make the graph messy, as well as circularized mobile elements like plasmids.
 
-**9. How many contigs do you expect? [cite_start]How many do you obtain? [cite: 15]**
-For a high-quality bacterial assembly, I expect 1 main contig for the chromosome, plus a few isolated contigs for plasmids. With the hybrid SPAdes assembly, I obtained 43 total contigs, but the vast majority of the chromosome was resolved into just 3 massive nodes.
+**9. How many contigs do you expect? How many do you obtain?**<br/>
+Accordingly, a good quality assembly of a bacterial genome should comprise a single long primary contig for the circular chromosome and several smaller independent contigs for the plasmids.
 
-**10. Do you expect the same result between different assemblers, for the same data? [cite_start]If you tried different assemblers, what differences do you see? [cite: 16, 17]**
-No, algorithms handle repeats and error profiles differently. Using Flye (long-read only) resulted in a highly fragmented assembly (>80 contigs) because the ~10x coverage was insufficient. However, using SPAdes (hybrid) bridged the gaps, resulting in high contiguity.
+In this case, the obtained result is completely consistent with this expectation, since I have received 10 contigs overall. What is more remarkable, the assembly is absolutely contiguous, since there was a single longest contig of 2,762,475 bp (which is the whole expected primary chromosome), while the rest of 9 contigs are apparently plasmidic.
+
+**10. Do you expect the same result between different assemblers, for the same data? If you tried different assemblers, what differences do you see?**<br/>
+No, different assemblers would not yield identical outcomes with the very same data. Each assembler employs a distinct algorithm (such as the Overlap-Layout-Consensus or De Bruijn graph approach) and different levels of stringency in regard to error correction and repeat resolution.
+
+For instance, the aforementioned PacBio assembly demonstrated the remarkable N50 of 2.76 Mb obtained in only 10 contigs. Should the analysis have been done with a short-read assembler (SPAdes or SOAPdenovo without PacBio data), the output would look entirely differently, yielding many more pieces of DNA. The reason is that a short-read assembler cannot jump the gaps within the repeat region (i.e., insertion sequences around the vanHAX transposon), while a long-read assembler does not have this problem.
 
 **11. What are the k-mers? [cite_start]What are the problems and benefits of choosing a small or a large k-mer? [cite: 18]**
 K-mers are substrings of length *k* generated from sequence reads. 
