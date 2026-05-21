@@ -64,10 +64,10 @@ The read-correction stage compares the raw reads to one another to detect and fi
 
 ### Assembly Evaluation
 **13. How does your assembly compare with the reference assembly? What could have caused the differences?**<br/>
-[Check your QUAST or MUMmerplot output. E.g., The assembly size (~2.73 Mb) is highly comparable to the Aus0004 reference. Differences are primarily caused by strain-specific mobile elements, structural variations (inversions), and acquired plasmids.]
+As per the MUMmerplot (`e745_plot.png`), the assembly is very contigous, showing high synteny with the reference genome, as evident from the main diagonal. However, any break, gap, or anti-diagonal in the graph denotes a structural difference between the two genomes. It is quite natural to see such differences due to structural variants, as well as strain-specific horizontal gene transfers between different strains. In the current case, since _E. faecium_ E745 is a clinical isolate, it has gained its own unique mobile genetic elements, like transposons, phages, and the vancomycin-resistant _vanHAX_ plasmid, which do not exist in the reference genome at all.
 
-**14. [cite_start]Do you think your assembly is better/worse than the public one? [cite: 22]**
-Given that this is a hybrid assembly utilizing both Illumina precision and Nanopore scaffolding, it is highly accurate and likely comparable to the public reference, successfully capturing the specific *vanHAX* resistance plasmid of the E745 strain.
+**14. Do you think your assembly is better/worse than the public one?**<br/>
+This _de novo_ assembly is very high-quality and competes well with if not beats, a typical public reference sequence for the strain in question. Indeed, this is evident from the QUAST output, where the massive contiguity is revealed through N50 values, where the whole chromosome seems to be reconstructed in one massive contig (N50 = 2,762,475 bp) out of 10 contigs in total. In addition, functional completeness is very impressive, where the BUSCO analysis on the lineage `lactobacillales_odb10` showed a 98.5% (396/402) of complete BUSCOs, where 97.5% are single-copy, while only 0.2% were missing. However, the most important thing is that this assembly uniquely includes the genome composition and resistance plasmid of the E745 clinical strain, and therefore will be more appropriate for downstream transcriptomic and Tn-Seq studies.
 
 ### [cite_start]Annotation [cite: 23]
 **15. What types of features are detected by the software? [cite_start]Would you trust the prediction of some features over others and why? [cite: 24, 25]**
