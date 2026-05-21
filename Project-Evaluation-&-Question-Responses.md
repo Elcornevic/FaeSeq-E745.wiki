@@ -1,9 +1,9 @@
 # Project Evaluation: Answers to Lab Questions
 
-## [cite_start]Part I: Grade 4 Basic Questions 
+## Part I: Grade 4 Basic Questions 
 
-### [cite_start]Reads Quality Control [cite: 3]
-**1. [cite_start]How is the quality of your data? [cite: 4]**
+### Reads quality control
+**1. How is the quality of your data?**
 [Insert your observation from FastQC, e.g., The initial Illumina data showed high quality overall, but exhibited a slight drop in Phred scores towards the 3' end of the reads and the presence of residual adapter sequences.]
 
 **2. What can generate the "fails" in FastQC that you observe in your data? [cite_start]Can these cause any problems during subsequent analyses? [cite: 5, 6]**
