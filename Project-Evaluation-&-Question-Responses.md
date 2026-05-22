@@ -143,24 +143,39 @@ The hybrid assembly created using SPAdes has a much higher accuracy at the nucle
 Based on the literature on the _Enterococcus faecium_ E745 strain, it should have one chromosome of 2,765,010 base pairs and six plasmids of 9.3 Kbp – 223.7 kbp. All together, it is supposed that the total length of the genome would be around 3.0 Megabase pairs (Mb). According to the log file created by SPAdes, the output genome assembly had a size of 2,935,017 bp (around 2.93 Mb). Hence, the output genome assembly length fits perfectly well into the biological data.
 
 ### 6. Evaluating Antibiotic Resistance Potential
-**1. How many antibiotics is the strain predicted to be resistant to? [cite_start]And sensitive? [cite: 90]**
-[Look at your ResFinder summary table and insert the total counts].
+**1. How many antibiotics is the strain predicted to be resistant to? And sensitive?**<br/>
+The strain is expected to be resistant to 12 particular antibiotics and susceptible to many other types.
 
-**2. Which mutation in gyrA confers resistance to nalidixic acid and ciprofloxacin? [cite_start]And in parC? [cite: 91]**
-Based on IGV mapping, the strain contains specific target-altering amino acid substitutions [Insert your specific SNPs here, e.g., Ser83Leu/Ile] in *gyrA* and *parC*.
+* **Resistant Antibiotics (12):**
 
-**3. [cite_start]Which mapping method uses ResFinder? [cite: 92]**
-ResFinder utilizes a combination of K-mer alignment and BLAST-based homology mapping against a curated database of acquired resistance genes.
+  * **Aminoglycosides:** Tobramycin, Dibekacin, Gentamicin, Sisomicin, and Netilmicin (conferring due to the presence of the _aac(6')-Ii_ gene).
 
-**4. [cite_start]Why is it important to evaluate the antibiotic resistance potential? [cite: 93]**
-*E. faecium* E745 is a clinical isolate. Profiling its AMR genes (like *vanHAX*) and chromosomal mutations explains its survival in hospital environments and is critical for tracking epidemiological outbreaks and guiding targeted patient therapies.
+  * **MLS (Macrolide, Lincosamide, Streptogramin B):** Erythromycin, Telithromycin, Quinupristin, Pristinamycin IA, and Virginiamycin S (conferring due to the _msr(C)_ gene).
 
-### [cite_start]7. Identify Essential Genes for Growth in Human Serum (Tn-Seq) [cite: 94]
-**1. How did the authors get the data? [cite_start]What type of data is it? [cite: 95]**
-The authors created a library of transposon-insertion mutants. The data consists of Illumina short reads that sequence the DNA immediately adjacent to the transposon insertion sites.
+  * **Glycopeptides:** Vancomycin and Teicoplanin (conferring due to the _VanHAX_ gene cluster).
 
-**2. [cite_start]What is the goal of the Tn-Seq analysis? [cite: 96]**
-To identify genes essential for survival in human serum. If a gene is strictly required for growth in blood, mutants with a transposon interrupting that gene will die off, resulting in zero reads mapped to that specific gene in the serum condition compared to the BHI condition.
+  * In addition, the strain is also resistant to Nalidixic Acid, Ciprofloxacin (owing to point mutations in the _gyrA_ and _parC_ genes), and Ampicillin (owing to point mutations in the _pbp5_ gene).
 
-**3. [cite_start]Which genes seem to be important for *E. faecium* to grow in human serum? [cite: 97, 98]**
+* **Sensitive Antibiotics:**
+It is expected that the strain will exhibit sensitivity to all other antibiotic classes for which results of "no hit found" and "no resistance" were observed, including Colistin, Fosfomycin, Fusidic Acid, Nitroimidazole, Oxazolidinone, Phenicol, Rifampicin, Sulphonamide, Tetracycline, Trimethoprim, and all tested Disinfectants.
+
+**2. Which mutation in gyrA confers resistance to nalidixic acid and ciprofloxacin? And in parC?**<br/>
+* In **_gyrA_:** The mutation has been identified as p.E87G (GAG → GGG nucleotide change leading to an amino acid substitution from Glutamic acid to Glycine).
+
+* In **_parC_:** The mutation has been identified as p.S80I (AGC → ATC nucleotide change leading to an amino acid substitution from Serine to Isoleucine).
+
+**3. Which mapping method uses ResFinder?**<br/>
+ResFinder utilizes BLAST (Basic Local Alignment Search Tool) as its mapping method to identify acquired antimicrobial resistance genes by comparing assembled contigs against a curated database.
+
+**4. Why is it important to evaluate the antibiotic resistance potential?**<br/>
+The assessment of antibiotic resistance capability is very important for both clinical and public health reasons. For clinical reasons, it makes it possible to predict in real time whether a bacterium is susceptible to a particular antibiotic, thus making it possible to prescribe targeted treatment that would otherwise take a lot more time using conventional bacterial culturing techniques. Public health reasons include the need to conduct constant surveillance on multidrug resistance lineages. Identification of particular resistance determinants such as _VanHAX_ for glycopeptide resistance or _pbp5_ for ampicillin makes it possible to track the spread of the bacteria.
+
+### 7. Identify Essential Genes for Growth in Human Serum (Tn-Seq)
+**1. How did the authors get the data? What type of data is it?**<br/>
+A transposon mutant library using mariner transposon was constructed for _E. faecium_ E745. The information was derived by conducting Tn-seq on the junctions where the transposon was inserted into the genome. In other words, the data was presented as count data with counts indicating the fitness of mutants at certain conditions based on the abundance of transposon insertions in 25-nucleotide windows of the genome.
+
+**2. What is the goal of the Tn-Seq analysis?**<br/>
+The major objective is to determine conditionally essential genes. By analyzing the relative abundance of the mutants before and after incubation in a nutritionally rich BHI broth culture and then in human serum, scientists can deduce the genes that are necessary for growth and proliferation under the difficult conditions of human blood. If a mutant library becomes depleted in insertions within a certain gene when cultured in serum, that gene is considered conditionally essential.
+
+**3. Which genes seem to be important for _E. faecium_ to grow in human serum?**<br/>
 [Insert a brief summary from your featureCounts/Tn-Seq data, e.g., Genes involved in specific nucleotide biosynthesis or immune evasion pathways showed significant depletion in insertions. (Attach your plot as requested by the rubric)].
