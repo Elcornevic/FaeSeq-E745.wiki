@@ -119,7 +119,7 @@ Yes, normalization step is essential for making the comparisons between RNA-Seq 
 
 This is done automatically in DESeq2 software by a "median-of-ratios" method. This procedure gives an accurate estimation of size factors. The reason why it is highly effective in normalizing RNA-Seq data is its ability to consider both sequencing depth and RNA composition to prevent bias due to the expression of some very abundant transcripts.
 
-**27. What would you do to increase the statistical power of your expression analysis?**
+**27. What would you do to increase the statistical power of your expression analysis?**<br/>
 The best way is to have a higher number of biological replicates for each condition. The current experimental design has only three biological replicates for both the BHI and Serum conditions. If I use five, or even more replicates, it will immensely help to have a better grasp of the biological variance in the _Enterococcus faecium_ species. Having more biological replicates reduces randomness in the data set and makes the software more capable of recognizing true differential expression of genes.
 
 Statistically, the power can be greatly enhanced by conducting an independent filter prior to running the tests. The DESeq2 analysis package conducts this process automatically by eliminating genes that have extremely low or no read counts for all samples in the experiment before running the tests and adjusting the p-values. The elimination of these non-informative and non-expressed genes helps to eliminate the number of tests we conduct and therefore reduces the impact of the multiple testing correction process, making the test more sensitive statistically.
@@ -129,20 +129,20 @@ Statistically, the power can be greatly enhanced by conducting an independent fi
 ## Part II: Grade 5 Specific Questions (Paper 1)
 
 ### 1. Genome Assembly with Nanopore and Illumina reads
-**1. Which assembly is more suitable for downstream analyses? Why?**
-The SPAdes hybrid assembly is significantly more suitable. Nanopore reads suffer from high indel error rates; at ~10x coverage, this causes frameshifts that ruin Prokka/ResFinder annotations. The hybrid assembly utilizes Illumina data to perfect the base calls while using Nanopore to traverse repeats.
+**1. Which assembly is more suitable for downstream analyses? Why?**<br/>
+The hybrid assembly (produced using SPAdes on both Illumina and Nanopore reads) would be the most appropriate for subsequent use in analyses. The Nanopore method produces very long reads which can cross through difficult genomic regions that are highly repetitious, thus allowing the production of a very contiguous assembly. But the Nanopore method is prone to more errors such as deletions and insertions in sequences of homopolymers. On the other hand, the Illumina method produces very short but very high-quality base-level reads. Combining both methods in a hybrid assembly produces contiguity from long reads while the short reads produce the accuracy.
 
-**2. [cite_start]What is the size of the largest contig of each assembly? [cite: 50]**
-* **Flye (Nanopore-only):** 393,349 bp (contig_2).
-* **SPAdes (Hybrid):** 1,652,082 bp (NODE_1).
+**2. What is the size of the largest contig of each assembly?**<br/>
+* **Flye (Nanopore-only):** 393,349 bp (`contig_2`).
+* **SPAdes (Hybrid):** 840,748 bp (`NODE_1`).
 
-**3. [cite_start]Which assembly do you think is more accurate? [cite: 51]**
-The SPAdes hybrid assembly, as it benefits from the >99.9% base-level accuracy of Illumina reads.
+**3. Which assembly do you think is more accurate?**<br/>
+The hybrid assembly created using SPAdes has a much higher accuracy at the nucleotide level. Although, the Nanopore-only assembly may be slightly better in terms of the chromosomal structure (produces chromosomes in fewer pieces), the sequencing process generates many mistakes in the reads. This problem is avoided in hybrid assemblies, as they are based on the use of corrected Illumina reads. Thus, the base-pair accuracy becomes immensely high, which is vital for future annotations and mutations.
 
-**4. [cite_start]Compare total assembly length to known/expected genome size. [cite: 52]**
-The top three chromosomal nodes in SPAdes sum to 2.73 Mb, perfectly matching the expected genome size of *E. faecium*.
+**4. Compare total assembly length to known/expected genome size.**<br/>
+Based on the literature on the _Enterococcus faecium_ E745 strain, it should have one chromosome of 2,765,010 base pairs and six plasmids of 9.3 Kbp – 223.7 kbp. All together, it is supposed that the total length of the genome would be around 3.0 Megabase pairs (Mb). According to the log file created by SPAdes, the output genome assembly had a size of 2,935,017 bp (around 2.93 Mb). Hence, the output genome assembly length fits perfectly well into the biological data.
 
-### [cite_start]6. Evaluating Antibiotic Resistance Potential [cite: 89]
+### 6. Evaluating Antibiotic Resistance Potential
 **1. How many antibiotics is the strain predicted to be resistant to? [cite_start]And sensitive? [cite: 90]**
 [Look at your ResFinder summary table and insert the total counts].
 
