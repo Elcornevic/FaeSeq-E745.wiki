@@ -85,17 +85,19 @@ Among the 3,093 total CDS predicted, 1,361 are classified as “hypothetical pro
 The solution here would be a more in-depth annotation process, going beyond simple BLAST alignments and running the unknown sequence in programs such as EggNOG-mapper to obtain a COG (Clusters of Orthologous Groups) prediction, or InterProScan for protein domain predictions.
 
 ### Mapping
-**19. What percentage of your reads map back to your contigs? [cite_start]Why do you think that is? [cite: 31]**
-[Insert mapping percentage from BWA log]. It is usually >95%. Unmapped reads can result from sequencing artifacts, severe sequencing errors, or minor biological contamination.
+**19. What percentage of your reads map back to your contigs? Why do you think that is?**<br/>
+Among all the Illumina reads used for mapping, 96.12% of them mapped back to the contigs generated using PacBio reads, and 94.50% were correctly paired. The extremely high percentage in the alignment represents one of the best results I can obtain as an independent cross-platform verification of the assembly. By aligning the highly accurate Illumina short reads to the assembly assembled using PacBio long reads, I know two facts: First, both the sequencing platforms have accurately sequenced the exact same DNA of the isolate E745, and secondly, the backbone of PacBio assembly has an extremely high accuracy at the base-pair level, having minimal errors or regions which could not have been assembled by Illumina reads.
 
-**20. [cite_start]What do you interpret from your read coverage differences across the genome? [cite: 32]**
-Coverage anomalies reveal genomic architecture. In the SPAdes assembly, the main chromosome had ~43x coverage, while specific separate contigs (plasmids) had >88x to 215x coverage, confirming they exist in multi-copy states within the cell.
+**20. What do you interpret from your read coverage differences across the genome?**<br/>
+The differences in the level of read coverage throughout the genome directly indicate the presence of copy number variants and extrachromosomal DNA sequences. According to the mapping statistics, the huge main chromosomal contig (`tig00000001`) forms the standard sequence coverage for one copy element, which equals about 80x coverage.
 
-**21. [cite_start]Do you see big differences between replicates? [cite: 33]**
-[Insert observation. E.g., No, biological replicates within the BHI and Serum groups mapped with similar efficiency and read depth, indicating good library preparation.]
+On the contrary, there are several contigs with an extremely high level of sequencing coverage. Specifically, contig `tig00000005` has an average of 263x coverage, while contig `tig00000008` has 225x coverage. Due to the fact that these sequencing levels are three times higher than the standard chromosomal coverage, it is a strong evidence of the fact that these contigs represent multiple copies of plasmids existing outside the chromosome in bacteria. This difference in replication rates perfectly demonstrates the structure of the genome of this strain, where acquired plasmids (possibly harboring AMR or virulence genes such as __vanHAX__ cluster) are produced in larger amounts than the chromosome.
 
-### [cite_start]Read Counting [cite: 34]
-**22. What is the distribution of the counts per gene? Are most genes expressed? [cite_start]How many counts would indicate that a gene is expressed? [cite: 35, 36]**
+**21. Do you see big differences between replicates?**<br/>
+No, there are no significant discrepancies between the biological replicates. The mapping efficiencies of the tested RNA-Seq samples (ERR1797969 to ERR1797972) are strikingly similar, falling within an extremely narrow range from 98.20% to 98.56%. Additionally, the percentage of successfully paired sequences is strikingly stable in all the samples, being within the range of 96.00% to 96.72%. Such a high degree of similarity demonstrates that there were no significant biases, batch effects, or drops when isolating and preparing libraries from the RNA. It is a wonderful indicator of quality control, since it is based on a strong statistical background for further differential expression analysis.
+
+### Read Counting
+**22. What is the distribution of the counts per gene? Are most genes expressed? [cite_start]How many counts would indicate that a gene is expressed? [cite: 35, 36]**<br/>
 The counts follow a negative binomial distribution. Yes, most housekeeping genes are constitutively expressed. A common empirical threshold is >10 counts across replicates to confidently consider a gene actively expressed and to filter out background noise.
 
 ### [cite_start]Expression Analyses [cite: 37]
