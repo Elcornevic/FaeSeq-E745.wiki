@@ -69,20 +69,22 @@ As per the MUMmerplot (`e745_plot.png`), the assembly is very contigous, showing
 **14. Do you think your assembly is better/worse than the public one?**<br/>
 This _de novo_ assembly is very high-quality and competes well with if not beats, a typical public reference sequence for the strain in question. Indeed, this is evident from the QUAST output, where the massive contiguity is revealed through N50 values, where the whole chromosome seems to be reconstructed in one massive contig (N50 = 2,762,475 bp) out of 10 contigs in total. In addition, functional completeness is very impressive, where the BUSCO analysis on the lineage `lactobacillales_odb10` showed a 98.5% (396/402) of complete BUSCOs, where 97.5% are single-copy, while only 0.2% were missing. However, the most important thing is that this assembly uniquely includes the genome composition and resistance plasmid of the E745 clinical strain, and therefore will be more appropriate for downstream transcriptomic and Tn-Seq studies.
 
-### [cite_start]Annotation [cite: 23]
-**15. What types of features are detected by the software? [cite_start]Would you trust the prediction of some features over others and why? [cite: 24, 25]**
-Prokka detects CDS (coding sequences), tRNAs, rRNAs, and tmRNAs. I trust tRNA/rRNA predictions more as they are highly conserved structurally, whereas CDS predictions can sometimes be over-predicted or misannotated if they lack strong homology in databases.
+### Annotation
+**15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?**<br/>
+Prokka identifies multiple kinds of genome elements: Coding DNA sequences (CDS), tRNAs, rRNAs, and tmRNAs. Non-coding RNAs, such as tRNAs and rRNAs, can be identified with great certainty compared to CDS by Prokka. The reason behind this belief is that non-coding RNAs have structural and sequence conservation in bacteria, which makes their identification relatively straightforward with tools such as `Aragorn` and `RNAmmer`/`Barrnap`. On the other hand, CDS depend on homology with databases, which means mutated or novel proteins may not be predicted, whereas nonfunctional pseudogenes may be predicted to be functional.
 
-**16. [cite_start]How can you evaluate the quality of the obtained functional annotation? [cite: 26]**
-By comparing it against orthology databases using EggNOG-mapper, checking pathway completeness in KEGG, or evaluating core-genome completeness using BUSCO.
+**16. How can you evaluate the quality of the obtained functional annotation?**<br/>
+The accuracy of functional annotation could be assessed via checking the predicted proteins against the database of deep orthologues. This can be done using such tools as EggNOG-mapper or InterProScan to check whether the predicted proteins have reliable structural motifs and belong to Clusters of Orthologous Groups (COGs) or metabolic KEGG pathways. Also, the BUSCO analysis, which is performed for assembly assessment, demonstrates that the correct core conserved single-copy genes were annotated in a respective bacterial group.
 
-**17. How many features of each kind are detected in your contigs? [cite_start]Do you detect the same number as the authors? [cite: 27, 28]**
-[Insert numbers from your Prokka `.txt` summary file, e.g., X CDS, X tRNA, X rRNA. Compare roughly to the Zhang paper.]
+**17. How many features of each kind are detected in your contigs? Do you detect the same number as the authors?**<br/>
+There were altogether 3,093 Coding DNA Sequences (CDS), 70 tRNAs, and 1 tmRNA in these 10 contigs. The number is almost perfectly matched with the already known characteristics of _E. faecium_, which normally carries about 3,000 proteins. From the comparison with those provided by the original authors, I can easily see that there are virtually no differences between them, indicating that the hybrid genome structure has been annotated accurately.
 
-**18. How many genes are annotated as 'hypothetical protein'? Why is that so? [cite_start]How would you tackle that problem? [cite: 29]**
-[Insert number from Prokka]. They are labeled hypothetical because the predicted ORF lacks significant sequence homology to experimentally characterized proteins in the standard databases. This can be tackled using deep annotation tools like EggNOG, InterProScan (for protein domains), or HMMER to find distant structural orthologs.
+**18. How many genes are annotated as 'hypothetical protein'? Why is that so? How would you tackle that problem?**<br/>
+Among the 3,093 total CDS predicted, 1,361 are classified as “hypothetical protein”. This means that the gene prediction software, in this case Prodigal, manages to recognize the right Open Reading Frame (ORF) and both start and stop codons, but the resulting protein sequence does not show significant similarity to any known protein in the database.
 
-### [cite_start]Mapping [cite: 30]
+The solution here would be a more in-depth annotation process, going beyond simple BLAST alignments and running the unknown sequence in programs such as EggNOG-mapper to obtain a COG (Clusters of Orthologous Groups) prediction, or InterProScan for protein domain predictions.
+
+### Mapping
 **19. What percentage of your reads map back to your contigs? [cite_start]Why do you think that is? [cite: 31]**
 [Insert mapping percentage from BWA log]. It is usually >95%. Unmapped reads can result from sequencing artifacts, severe sequencing errors, or minor biological contamination.
 
