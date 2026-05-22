@@ -94,34 +94,42 @@ The differences in the level of read coverage throughout the genome directly ind
 On the contrary, there are several contigs with an extremely high level of sequencing coverage. Specifically, contig `tig00000005` has an average of 263x coverage, while contig `tig00000008` has 225x coverage. Due to the fact that these sequencing levels are three times higher than the standard chromosomal coverage, it is a strong evidence of the fact that these contigs represent multiple copies of plasmids existing outside the chromosome in bacteria. This difference in replication rates perfectly demonstrates the structure of the genome of this strain, where acquired plasmids (possibly harboring AMR or virulence genes such as __vanHAX__ cluster) are produced in larger amounts than the chromosome.
 
 **21. Do you see big differences between replicates?**<br/>
-No, there are no significant discrepancies between the biological replicates. The mapping efficiencies of the tested RNA-Seq samples (ERR1797969 to ERR1797972) are strikingly similar, falling within an extremely narrow range from 98.20% to 98.56%. Additionally, the percentage of successfully paired sequences is strikingly stable in all the samples, being within the range of 96.00% to 96.72%. Such a high degree of similarity demonstrates that there were no significant biases, batch effects, or drops when isolating and preparing libraries from the RNA. It is a wonderful indicator of quality control, since it is based on a strong statistical background for further differential expression analysis.
+No, there are no significant discrepancies between the biological replicates. The mapping efficiencies of the tested RNA-Seq samples (ERR1797969 to ERR1797974) are strikingly similar, falling within an extremely narrow range from 98.20% to 98.56%. Additionally, the percentage of successfully paired sequences is strikingly stable in all the samples, being within the range of 96.00% to 96.72%. Such a high degree of similarity demonstrates that there were no significant biases, batch effects, or drops when isolating and preparing libraries from the RNA. It is a wonderful indicator of quality control, since it is based on a strong statistical background for further differential expression analysis.
 
 ### Read Counting
-**22. What is the distribution of the counts per gene? Are most genes expressed? [cite_start]How many counts would indicate that a gene is expressed? [cite: 35, 36]**<br/>
-The counts follow a negative binomial distribution. Yes, most housekeeping genes are constitutively expressed. A common empirical threshold is >10 counts across replicates to confidently consider a gene actively expressed and to filter out background noise.
+**22. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**<br/>
+As observed in the histogram generated, the distribution of average read counts per gene is quite right-skewed (following a Negative Binomial or Poisson distribution). This shows that most genes have relatively few mapped reads, while only a very tiny fraction of genes show extremely high read counts.
 
-### [cite_start]Expression Analyses [cite: 37]
-**23. [cite_start]If your expression results differ from those in the published article, why could it be? [cite: 38]**
-Differences arise from utilizing updated reference assemblies, different mapping algorithms (BWA vs. newer splice-aware/prokaryotic mappers), and updated versions of statistical packages (DESeq2 vs. older tools like edgeR).
+The answer is yes – most genes are indeed expressed. Taking an average for the whole experiment, it can be seen that most genes in the whole genome have at least one mapped read. But the presence of at least one mapped read does not indicate biological activity because there might be noise in the sequencing data. To confirm whether a gene is really active or not, an average of at least 10 raw counts is considered a standard threshold for a given gene.
 
-**24. [cite_start]How do the different samples and replicates cluster together? [cite: 39]**
-[Refer to your PCA plot. E.g., In the PCA plot, biological replicates cluster tightly together, and there is a clear, distinct separation between the Serum-grown samples and the BHI-grown samples.]
+![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/05_rnaseq/counts/Average%20Read%20Count%20Distribution%20per%20Gene%20(Full%20Experiment).png)
 
-**25. How did you sort your differential expression results? [cite_start]Why? [cite: 40]**
-Results were sorted primarily by adjusted p-value (`padj < 0.05`) to strictly filter for statistical significance and control the false discovery rate, followed by absolute `log2FoldChange` to identify the most biologically impactful genes.
+### Expression Analyses
+**23. If your expression results differ from those in the published article, why could it be?**<br/>
+Although most of the results generated by expression analysis correlate well with the biological findings from the published paper (Zhang et al., 2017), there are some noticeable differences in the magnitude of the fold changes due to the application of various bioinformatics algorithms. While the original paper, using Rockhopper algorithm, pointed to the high upregulation of both purine (_purD_, _purH_) and pyrimidine (_pyrF_, _pyrK_2_) biosynthesis genes, my results, using DESeq2 approach, revealed an enormous upregulation (~300x) for the former (log2FC ~8.3) but only relatively small for the latter (log2FC 1.75 for _pyrK_2_ and 0.9 for _pyrF_). It is not surprising though, because DESeq2 uses empirical Bayes shrinkage estimation that tends to reduce the log2 fold changes of high variance genes compared to previous methods. Moreover, updates in genome annotation may have impacted the read mapping to different genes.
 
-**26. Do you need a normalization step? What would you normalize against? [cite_start]Does DESeq do it? [cite: 41]**
-Yes, normalization is crucial to correct for different library sequencing depths and RNA composition biases. DESeq2 handles this automatically using the "median of ratios" method.
+**24. How do the different samples and replicates cluster together?**<br/>
+The PCA plot shows extremely tight clustering of the biological replicates within each of the groups under consideration. In fact, there is absolutely no overlap between the groups – the first principal component (PC1), measured along the X axis, accounts for a whopping 100% of the variance, resulting in a perfect separation between the BHI and Serum samples. At the same time, the second principal component (PC2), represented by the Y axis, accounts for 0% of the variance, thus signifying the absence of any sort of noise in terms of technical differences between the replicates. This is the ideal case in point for RNA-Seq data analysis; it proves without a doubt that the factor responsible for the observed transcriptional changes in the _E. faecium_ genome was its introduction into the human body.
 
-**27. [cite_start]What would you do to increase the statistical power of your expression analysis? [cite: 42]**
-The most effective way to increase statistical power is to sequence more biological replicates per condition, which better captures biological variance.
+**25. How did you sort your differential expression results? Why?**<br/>
+In particular, the sorting of differential expression was done using the adjusted p-values (`padj`), which was done in ascending order while the log2 fold change was in descending order. Sorting on the basis of `padj` was an extremely important process since it involved very stringent correction for multiple testing via the Benjamini-Hochberg test that controls the False Discovery Rate (FDR). As a consequence of this sorting, I could be sure that the list consisted only of statistically meaningful genes and not due to any noise. After I had confirmed that, looking at the `log2foldchange` helped me to understand the degree of impact. For example, I could clearly see that the high level of expression spikes in case of the purine biosynthesis pathway (_purD_, _purH_) as compared to a low level of increase in others such as _pyrK_2_.
+
+**26. Do you need a normalization step? What would you normalize against? Does DESeq do it?**<br/>
+Yes, normalization step is essential for making the comparisons between RNA-Seq counts. As the number of sequences obtained in each run varies and RNA composition is highly divergent between the BHI and Serum samples, the counts cannot be compared. Normalization needs to be carried out using the sequencing depth of each sample.
+
+This is done automatically in DESeq2 software by a "median-of-ratios" method. This procedure gives an accurate estimation of size factors. The reason why it is highly effective in normalizing RNA-Seq data is its ability to consider both sequencing depth and RNA composition to prevent bias due to the expression of some very abundant transcripts.
+
+**27. What would you do to increase the statistical power of your expression analysis?**
+The best way is to have a higher number of biological replicates for each condition. The current experimental design has only three biological replicates for both the BHI and Serum conditions. If I use five, or even more replicates, it will immensely help to have a better grasp of the biological variance in the _Enterococcus faecium_ species. Having more biological replicates reduces randomness in the data set and makes the software more capable of recognizing true differential expression of genes.
+
+Statistically, the power can be greatly enhanced by conducting an independent filter prior to running the tests. The DESeq2 analysis package conducts this process automatically by eliminating genes that have extremely low or no read counts for all samples in the experiment before running the tests and adjusting the p-values. The elimination of these non-informative and non-expressed genes helps to eliminate the number of tests we conduct and therefore reduces the impact of the multiple testing correction process, making the test more sensitive statistically.
 
 ***
 
-## [cite_start]Part II: Grade 5 Specific Questions (Paper 1) [cite: 43, 44, 47]
+## Part II: Grade 5 Specific Questions (Paper 1)
 
-### [cite_start]1. Genome Assembly with Nanopore and Illumina reads [cite: 48]
-**1. Which assembly is more suitable for downstream analyses? [cite_start]Why? [cite: 49]**
+### 1. Genome Assembly with Nanopore and Illumina reads
+**1. Which assembly is more suitable for downstream analyses? Why?**
 The SPAdes hybrid assembly is significantly more suitable. Nanopore reads suffer from high indel error rates; at ~10x coverage, this causes frameshifts that ruin Prokka/ResFinder annotations. The hybrid assembly utilizes Illumina data to perfect the base calls while using Nanopore to traverse repeats.
 
 **2. [cite_start]What is the size of the largest contig of each assembly? [cite: 50]**
