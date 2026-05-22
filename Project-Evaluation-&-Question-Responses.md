@@ -142,39 +142,6 @@ The SPAdes hybrid assembly, as it benefits from the >99.9% base-level accuracy o
 **4. [cite_start]Compare total assembly length to known/expected genome size. [cite: 52]**
 The top three chromosomal nodes in SPAdes sum to 2.73 Mb, perfectly matching the expected genome size of *E. faecium*.
 
-### 3. Annotation Refinement [cite: 59]
-**1. [cite_start]Pick one protein annotated by EggNOG and further investigate... [cite: 60, 61, 62]**
-[Pick one gene from your COG table, e.g., *pbp5*. Mention its COG category (M - Cell Wall Biogenesis) and briefly state its biological role in resisting cell wall-targeting antibiotics].
-
-**2. The strain is resistant to vancomycin. How many genes of the operon can be found in EggNOG? [cite_start]If missing, what other resources could you use? [cite: 63, 64, 65]**
-[State which van genes showed up in your EggNOG output]. To fully confirm the entire operon, the `ResFinder` webserver and visual confirmation via `Bandage` BLAST were utilized to securely identify the complete 2,607 bp *vanHAX* element.
-
-**3. [cite_start]Use KEGG Mapper to evaluate pathway completeness... [cite: 66, 67]**
-[Insert brief observation of a pathway from your KEGG data if performed, or note how core metabolism pathways are fully intact for basic BHI survival].
-
-### [cite_start]4. Plasmid Identification [cite: 68]
-**1. How many total plasmids did you identify? [cite_start]Did you find evidence of a single plasmid being fragmented? [cite: 69, 70, 71]**
-Yes. In the hybrid assembly visualization, elements like the transposon carrying the *vanHAX* operon tangled the assembly graph. [cite_start]Because sequences like IS1216 repeats exist in both the chromosome and plasmids, the assembler temporarily collapsed them into a single node before long reads could resolve them. [cite: 72] [cite_start][Include your Bandage screenshot here [cite: 73]].
-
-**2. [cite_start]Which specific contigs did you identify as circular plasmids? [cite: 74, 75]**
-In the Flye assembly, `contig_84` (50,047 bp) circularized perfectly. In the SPAdes assembly, distinct, highly-covered, closed nodes (e.g., NODE_5, NODE_6) were identified as plasmids based on their distinct graph topologies and >70x coverage compared to the 43x chromosomal coverage.
-
-[cite_start]**3 & 4. BLAST search top hits & Accession Number [cite: 76, 77, 78, 79, 80, 81]**
-[Insert the Accession Number and % Identity from the BLAST search you performed in Bandage/NCBI, along with the screenshot].
-
-### [cite_start]5. SNP Calling [cite: 82]
-**1. [cite_start]Explain the structure of a VCF file. [cite: 83]**
-It contains meta-information headers (`##`), a column header line (`#CHROM`), and data lines detailing specific variants (Chromosome, Position, ID, Reference base, Alternate base, Quality score, and Filter status).
-
-**2. [cite_start]How did you filter the VCF table? [cite: 84]**
-[E.g., Variants were filtered by a minimum quality score (QUAL > 30) and required a minimum read depth to avoid false positives from sequencing noise.]
-
-[cite_start]**3 & 4. Which substitution type is most common, and what is the transition/transversion ratio? [cite: 85, 86]**
-[Insert data from your BCFtools stats log. Typically, Transitions (A>G, C>T) are more common than Transversions, yielding a ratio around ~2.0].
-
-**5. [cite_start]What does the SNP distribution look like? [cite: 87, 88]**
-[Insert observation. Usually, SNPs cluster in specific highly variable regions or acquired mobile elements, while essential housekeeping genes remain conserved.]
-
 ### [cite_start]6. Evaluating Antibiotic Resistance Potential [cite: 89]
 **1. How many antibiotics is the strain predicted to be resistant to? [cite_start]And sensitive? [cite: 90]**
 [Look at your ResFinder summary table and insert the total counts].
