@@ -178,4 +178,13 @@ A transposon mutant library using mariner transposon was constructed for _E. fae
 The major objective is to determine conditionally essential genes. By analyzing the relative abundance of the mutants before and after incubation in a nutritionally rich BHI broth culture and then in human serum, scientists can deduce the genes that are necessary for growth and proliferation under the difficult conditions of human blood. If a mutant library becomes depleted in insertions within a certain gene when cultured in serum, that gene is considered conditionally essential.
 
 **3. Which genes seem to be important for _E. faecium_ to grow in human serum?**<br/>
-[Insert a brief summary from your featureCounts/Tn-Seq data, e.g., Genes involved in specific nucleotide biosynthesis or immune evasion pathways showed significant depletion in insertions. (Attach your plot as requested by the rubric)].
+I identified genes that are statistically essential for survival in human serum. These genes exhibited significant depletion in the serum mutant pool compared to the BHI control (Benjamini-Hochberg corrected P-value < 0.05).
+
+| Gene ID | Gene Name | Product / Predicted Function |
+| :--- | :--- | :--- |
+| IBPFAHIO_02489 | *rpoN1* | RNA polymerase sigma-54 factor 1 |
+| IBPFAHIO_00567 | *ftsW_2* | Putative peptidoglycan glycosyltransferase |
+| IBPFAHIO_02102 | *manX_3* | PTS system mannose-specific EIIAB |
+| IBPFAHIO_00152 | *mccF* | Microcin C7 self-immunity protein |
+
+*Note: These candidates demonstrate a clear fitness defect (near-zero read counts) in serum replicates, confirming their role in metabolic adaptation to the host bloodstream environment.*
