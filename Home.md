@@ -3,7 +3,8 @@
 Welcome to the **FaeSeq-E745 wiki**! 
 
 This site constitutes my Genome Analysis project lab notebook and final report at Uppsala University. On these pages, I describe the entire computational journey involved in exploring the genetic basis underlying how the opportunistic hospital infection-causing bacterium *Enterococcus faecium* manages to adapt and survive within human blood. In these pages, you will be able to see my project plan, computational pipeline from assembly to differentially expressed genes, and interpretation of results. If your purpose is either to review the code, methods, and/or results of this project, feel free to explore!
-
+aw_data/ (symlinks to /proj/.../)
+    └── processed_data/
 ## 1. Overview of the Project
 In the present study, the aim is to replicate and extend the results obtained by Zhang *et al.* (2017). The current work will examine the molecular mechanisms that facilitate growth and adaptation of the vancomycin-resistant *Enterococcus faecium* E745, which is one of the most prevalent pathogens responsible for infections in the hospital setting. For this purpose, this research will be centered on genes that facilitate adaptation in nutrient-poor conditions like human serum.
 
@@ -146,14 +147,23 @@ These analyses will not be run interactively. Instead, they will be submitted to
 ```
 genome_analyses/
 ├── analyses/
+│   ├── 00_reference/
+│       ├── e_faecium_Aus0004.fasta
+│       ├── e_faecium_Aus0004.fasta.amb
+│       ├── e_faecium_Aus0004.fasta.ann
+│       ├── e_faecium_Aus0004.fasta.bwt
+│       ├── e_faecium_Aus0004.fasta.fai
+│       ├── e_faecium_Aus0004.fasta.pac
+│       ├── e_faecium_Aus0004.fasta.sa
+│       └── e_faecium_Aus0004.gff
 │   ├── 01_preprocessing/
 │       ├── illumina_qc/
-│           ├── raw/
+│           └── raw/
 │               ├── E745-1.L500_SZAXPI015146-56_1_clean_fastqc.html
 │               ├── E745-1.L500_SZAXPI015146-56_1_clean_fastqc.zip
 │               ├── E745-1.L500_SZAXPI015146-56_2_clean_fastqc.html
 │               ├── E745-1.L500_SZAXPI015146-56_2_clean_fastqc.zip
-│       ├── illumina_trimmed/
+│       └── illumina_trimmed/
 │           ├── e745_R1_paired.fq.gz
 │           ├── e745_R1_unpaired.fq.gz
 │           ├── e745_R2_paired.fq.gz
@@ -163,23 +173,53 @@ genome_analyses/
 │               ├── e745_R1_paired_fastqc.html
 │               ├── e745_R1_paired_fastqc.zip
 │               ├── e745_R2_paired_fastqc.html
-│               ├── e745_R2_paired_fastqc.zip
-│           ├── run_trimmomatic.sh
+│               └── e745_R2_paired_fastqc.zip
+│           └── run_trimmomatic.sh
 │   ├── 02_assembly/
 │       ├── e745_assembly/
+│           ├── canu-logs/
+│               ├── 1776411811_p65.uppmax.uu.se_105399_canu
+│               └── 1776415086_p65.uppmax.uu.se_558713_canu
+│           ├── canu-scripts/
+│           ├── correction/
+│           ├── e745.contigs.bam
+│           ├── e745.contigs.bam.csi
+│           ├── e745.contigs.fasta
+│           ├── e745.contigs.fasta.amb
+│           ├── e745.contigs.fasta.ann
+│           ├── e745.contigs.fasta.bwt
+│           ├── e745.contigs.fasta.fai
+│           ├── e745.contigs.fasta.pac
+│           ├── e745.contigs.fasta.sa
+│           ├── e745.contigs.layout.readToTig
+│           ├── e745.contigs.layout.tigInfo
+│           ├── e745.correctedReads.fasta.gz
+│           ├── e745.seqStore/
+│           ├── e745.seqStore.err
+│           ├── e745.seqStore.sh
+│           ├── e745.trimmedReads.fasta.gz
+│           ├── e745.unassembled.fasta
+│           ├── trimming/
+│           └── unitigging/
 │       ├── e745_canu.4930207.out
 │       ├── evaluation/
-│       ├── run_canu.sh
+│       └── run_canu.sh
 │   ├── 03_annotation/
-│   └── 04_mapping/
-│   └── 05_rnaseq/
+│   ├── 04_mapping/
+│   ├── 05_rnaseq/
+│   ├── 06_synteny/
+│   ├── 07_tnseq/
+│   ├── 08_deep_annotation/
+│   ├── 09_extra_assembly/
+│   └── 10_plasmid_identification/
 ├── code/
 │   ├── 01_fastqc.sh
 │   ├── 02_canu_assembly.sh
 │   └── 03_deseq2_analysis.R
-└── data/
-    ├── raw_data/ (symlinks to /proj/.../)
-    └── processed_data/
+├── data/
+│   ├── raw_data/ (symlinks to /proj/.../)
+│   └── processed_data/
+└── README.md
 ```
 
 * **Version Control:** Bash scripts, R coding, markdown file documentation, among others, will be regularly added and committed to this GitHub account (`git add`, `git commit -m`, `git push origin main`).
