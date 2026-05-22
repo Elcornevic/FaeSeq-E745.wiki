@@ -15,8 +15,11 @@ The genomic assembly of _Enterococcus faecium_ E745 provided an accurate referen
 ![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/09_extra_assembly/spades_hybrid/Bandage_results/DeBruijnGraph_COMPLETE.png)
 _**Figure 1.** Assembly graph of the hybrid SPAdes assembly showing the chromosomal core and circularized plasmids._
 
-Functionality and comparative genomics showed a genome structure resulting from horizontal gene transfer and adaptation to a certain ecological niche. Using the Prokka annotation tool, a few genes related to the synthesis of the cell wall and membranes were detected, while EggNOG-mapper verified these findings, showing that these genes belonged to COG Category M. An AMR profile included both acquired and natural resistance genes present in the form of point mutations in the genome. Successful validation of resistance-associated SNPs, such as the _gyrA_ p.E87G and _parC_ p.S80I mutations, using BWA-MEM and IGV software, proves the MDR (Multidrug-Resistant) nature of this strain.
+From the analysis done from functional and comparative genomics, a genomic structure that resulted from horizontal gene transfer and adaptation to the environment was observed. From Prokka annotation, it was seen that some of the genes responsible for the biosynthesis of cell wall and membranes existed, while the same was confirmed by EggNOG-mapper in terms of enrichment in COG Category M. The AMR gene profile was formed by acquired resistance genes and chromosomal mutations. Importantly, I found a SNP within the _gyrA_ gene (at position 6470), where A to G mutation occurred.
 
+![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/04_mapping/IGV/gyrA_(NC_017022.1%3A6208-8679).png)
+_**Figure 2.** IGV snapshot showing the specific alignment and SNP location for gyrA or parC._
 
+The combination of transcriptomics and fitness profiling gave a functional connection between the genome of _E. faecium_ and its adaptation to the host. By using DESeq2 analysis, I found that there is a metabolic induction in the presence of serum versus BHI, especially in the nucleotide synthesis pathway. This observation was supported by the Tn-Seq experiment, whereby we found the set of genes required for survival in serum. Therefore, our study showed that, even though E. faecium adapts to the environment through transcription, it also uses certain genes like rpoN1 and ftsW_2.
 
 ## Discussion
