@@ -3,8 +3,7 @@
 Welcome to the **FaeSeq-E745 wiki**! 
 
 This site constitutes my Genome Analysis project lab notebook and final report at Uppsala University. On these pages, I describe the entire computational journey involved in exploring the genetic basis underlying how the opportunistic hospital infection-causing bacterium *Enterococcus faecium* manages to adapt and survive within human blood. In these pages, you will be able to see my project plan, computational pipeline from assembly to differentially expressed genes, and interpretation of results. If your purpose is either to review the code, methods, and/or results of this project, feel free to explore!
-aw_data/ (symlinks to /proj/.../)
-    └── processed_data/
+
 ## 1. Overview of the Project
 In the present study, the aim is to replicate and extend the results obtained by Zhang *et al.* (2017). The current work will examine the molecular mechanisms that facilitate growth and adaptation of the vancomycin-resistant *Enterococcus faecium* E745, which is one of the most prevalent pathogens responsible for infections in the hospital setting. For this purpose, this research will be centered on genes that facilitate adaptation in nutrient-poor conditions like human serum.
 
