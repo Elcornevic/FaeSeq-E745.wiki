@@ -1,7 +1,7 @@
 # Pipeline Execution, Results & Discussion
 
 ## Methodology
-The overall approach for the _Enterococcus faecium_ E745 project involved the use of a pipeline that combined multi-omics analyses from genome assembly up to transcriptomics and fitness profiling. The first step within the pipeline consisted of pre-processing the sequences across all data types, which comprised the raw sequences derived from Illumina, Nanopore, PacBio, RNA-seq, and Tn-seq platforms. Quality checks were carried out systematically through FastQC, and trimming of adapters and low-quality regions was accomplished via Trimmomatic in order to generate high-quality sequences prior to downstream analyses.
+The overall approach for the _Enterococcus faecium_ E745 project involved the use of a pipeline that combined multi-omics analyses from genome assembly up to transcriptomics and fitness profiling. The first step within the pipeline consisted of pre-processing the sequences across all data types, which comprised the raw sequences derived from Illumina, Nanopore, PacBio, RNA-seq, and Tn-seq platforms. Quality checks were carried out systematically through FastQC v0.12.1-Java-17, and trimming of adapters and low-quality regions was accomplished via Trimmomatic in order to generate high-quality sequences prior to downstream analyses.
 
 The process of genome reconstruction employed two approaches. The long-read assembly started with the processing of PacBio DNA sequences with Canu, followed by evaluation of the generated assembly with QUAST, BUSCO, and MUMmerplot. Meanwhile, a second approach was employed, where the assembly of nanopore sequences was done with Flye and SPAdes, followed by visualization with Bandage for validation purposes. After completing genome assembly, both structural and functional annotation were performed with the help of Prokka software, while annotation improvement was done with the help of EggNOG-mapper.
 
@@ -11,22 +11,45 @@ In both cases, the transcriptomic and fitness modules had specific mapping and q
 
 ### 0. Quality Control (QC) & Pre-processing
 #### Methods
-The first analysis for the raw sequences was performed using FastQC v0.11.9. In most cases, the dataset provided (Nanopore, RNAseq, and Tnseq), the data was already pre-processed by the tutors.<br/>
+The first analysis for the raw sequences was performed using FastQC v0.12.1-Java-17. In most cases, the dataset provided (Nanopore, RNAseq, and Tnseq), the data was already pre-processed by the tutors.<br/>
 However, the raw data from Illumina was subjected to manual pre-processing using the following parameters in Trimmomatic v0.39:<br/>
 * `Mode`: PE (Paired-End)
 * `SLIDINGWINDOW:4:15`: This scans the entire read by using a sliding window of size 4 bases; it cuts if the average quality is less than 15.
 * `MINLEN:36`: It trims off sequences shorter than 36 bases after trimming.
 
-#### Results
+#### Initial Data Quality (Raw Data)
+The following table summarizes the baseline statistics for the raw sequences before any filtering. 
+
+_**Table 0.1.** Phred Quality Score Distribution of Raw Forward and Reverse Reads Prior to Trimming._
+| Metric | Forward (R1) | Reverse (R2) |
+| :--- | :--- | :--- |
+| **Total Sequences** | 1,666,667 | 1,666,667 |
+| **Total Bases** | 150 Mbp | 150 Mbp |
+| **GC Content** | 37% | 37% |
+| **Sequence Length** | 90 bp | 90 bp |
+
+![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/01_preprocessing/illumina_qc/Per%20base%20sequence%20quality_before.png)
+_**Figure 0.1.** Phred Quality Score Distribution of Raw Forward and Reverse Reads Prior to Trimming._
+
+#### Trimming Impact & Final Quality
+
 The trimming process was highly efficient, resulting in the following statistics:
 * **Input Read Pairs:** 1,666,667
 * **Both Surviving (Paired):** 1,594,960 (95.70%)
 * **Forward Only Surviving:** 70,562 (4.23%)
 * **Reverse Only Surviving:** 444 (0.03%)
 * **Dropped:** 701 (0.04%)
+Below are the final statistics for the cleaned files.
 
-![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/01_preprocessing/illumina_trimmed/fastqc_results/Per%20base%20sequence%20quality.png)
-_**Figure 0.** Comparison of sequence quality for e745_R1_paired.fq.gz (left) and e745_R2_paired.fq.gz (right), showing high-quality distributions after trimming._
+| Metric | Forward (R1) Clean | Reverse (R2) Clean |
+| :--- | :--- | :--- |
+| **Total Sequences** | 1,594,960 | 1,594,960 |
+| **Total Bases** | 142.9 Mbp | 137.5 Mbp |
+| **GC Content** | 37% | 37% |
+| **Sequence Length** | 36-90 bp | 36-90 bp |
+
+![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/01_preprocessing/illumina_trimmed/fastqc_results/Per%20base%20sequence%20quality_after.png)
+_**Figure 0.2.** Comparison of sequence quality for e745_R1_paired.fq.gz (left) and e745_R2_paired.fq.gz (right), showing high-quality distributions after trimming._
 
 #### Discussion
 It was observed that the trim operation was successful with an average of 95.70% of the reads left after the trimming. It shows that the initial data was of high-quality and needed no further processing except for removing the low-quality base calls from the 3’ end. It was essential in order to avoid any false positive variants being called during downstream analyses of AMR. With the help of the sliding window approach, all the biological information from high-quality bases was retained.
