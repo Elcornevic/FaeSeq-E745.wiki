@@ -5,7 +5,7 @@
 ### Summary
 The overall approach for the _Enterococcus faecium_ E745 project involved the use of a pipeline that combined multi-omics analyses from genome assembly up to transcriptomics and fitness profiling. The first step within the pipeline consisted of pre-processing the sequences across all data types, which comprised the raw sequences derived from Illumina, Nanopore, PacBio, RNA-seq, and Tn-seq platforms. Quality checks were carried out systematically through FastQC v0.12.1-Java-17, and trimming of adapters and low-quality regions was accomplished via Trimmomatic v0.39-Java-17 in order to generate high-quality sequences prior to downstream analyses.
 
-The process of genome reconstruction employed two approaches. The long-read assembly started with the processing of PacBio DNA sequences with Canu v2.3-GCCcore-13.3.0-Java-17, followed by evaluation of the generated assembly with QUAST v5.3.0, BUSCO v5.8.2-gfbf-2024a, and MUMmer v4.0.1-GCCcore-13.3.0. Meanwhile, a second approach was employed, where the assembly of nanopore sequences was done with Flye v2.9.6-GCC-13.3.0 and SPAdes v4.2.0-GCC-13.3.0, followed by visualization with Bandage v0.9.0 for validation purposes. After completing genome assembly, both structural and functional annotation were performed with the help of Prokka software, while annotation improvement was done with the help of EggNOG-mapper.
+The process of genome reconstruction employed two approaches. The long-read assembly started with the processing of PacBio DNA sequences with Canu v2.3-GCCcore-13.3.0-Java-17, followed by evaluation of the generated assembly with QUAST v5.3.0, BUSCO v5.8.2-gfbf-2024a, and MUMmer v4.0.1-GCCcore-13.3.0. Meanwhile, a second approach was employed, where the assembly of nanopore sequences was done with Flye v2.9.6-GCC-13.3.0 and SPAdes v4.2.0-GCC-13.3.0, followed by visualization with Bandage v0.9.0 for validation purposes. After completing genome assembly, both structural and functional annotation were performed with the help of Prokka v1.14.5-gompi-2024a software, while annotation improvement was done with the help of EggNOG-mapper v2.1.13-gfbf-2024a.
 
 The downstream integration analysis was categorized into three thematic modules: antimicrobial resistance (AMR) characterization, transcriptional profiling, and fitness testing. The analysis of AMR involved alignment of the Illumina reads trimmed to the reference genome through BWA, variant calling using BCFtools, and visualization in IGV. Resistance genes acquired were detected through ResFinder while plasmids were identified via PlasmidFinder. Syntenic analysis was done through BLAST and ACT to determine the location within the genome of the resistance elements mentioned.
 
@@ -104,9 +104,9 @@ Assembly comparison showed that Canu assembly generated using PacBio sequencing 
 #### Methodology
 In order to characterize the functional landscape of the _Enterococcus faecium_ E745 genome, the following annotation pipeline was employed:
 
-* **Structural Annotation**: De novo prediction of the Coding Sequences (CDSs) was carried out by employing the program Prokka v1.14.5. It predicted 3,093 CDSs, 70 tRNAs, and 1 tmRNA through `prodigal`.
+* **Structural Annotation**: De novo prediction of the Coding Sequences (CDSs) was carried out by employing the program Prokka v1.14.5-gompi-2024a. It predicted 3,093 CDSs, 70 tRNAs, and 1 tmRNA through `prodigal`.
 
-* **Functional Annotation**: In order to assign biological functions, the predicted proteins were mapped against the EggNOG-mapper v2.1.13 database with the use of `diamond` search tool. The results led to the identification of the corresponding Clusters of Orthologous Groups (COGs).
+* **Functional Annotation**: In order to assign biological functions, the predicted proteins were mapped against the EggNOG-mapper v2.1.13-gfbf-2024a database with the use of `diamond` search tool. The results led to the identification of the corresponding Clusters of Orthologous Groups (COGs).
 
 #### Summary Statistics
 The genome annotation confirmed a high-quality assembly with the following features:
@@ -141,23 +141,25 @@ _**Figure 2.** COG functional distribution chart illustrating the metabolic and 
 The functional annotation of the genome of _Enterococcus faecium_ E745 emphasizes the strong metabolic and regulatory capacity adapted to survive in various ecological habitats. With more than 20% of CDS being involved in the categories Replication, Recombination, and Repair (L) and Carbohydrate Transport and Metabolism (G), _Enterococcus_ E745 reveals a high level of genome plasticity and metabolic versatility, which is a hallmark of clinical isolates of _Enterococcus_ species. Moreover, the large number of genes belonging to the categories Transcription (K) and Cell Wall/Membrane Biogenesis (M) indicates the ability of this bacterium to fast response to environmental changes. At the same time, the large percentage of uncharacterized proteins, grouped under the category of "Function unknown" (S), can serve as an example of the "genomic dark matter," and their biological role needs to be clarified in future studies. However, taking into account the above analysis of COG profile, I can conclude that _Enterococcus faecium_ E745 has all capacities needed for complex cellular functions and can serve as an adaptive strain capable of pathogenicity.
 
 ### 3. Antimicrobial Resistance (AMR) Characterization
-### 4. Transcriptional Profiling (RNA-Seq)
-### 5. Fitness Testing (Tn-Seq)
-### 6. Genomic Synteny
-
-## Results
-The AMR profile included acquired antibiotic resistance genes as well as chromosome point mutations. The SNP identified at position 6470 in the _gyrA_ gene (A→G transition) was confirmed using the IGV approach (Figure 3). Moreover, principal component analysis (PCA) was performed for the global variance in gene expression, and it clearly demonstrates differences in BHI and serum media (Figure 4).
+The AMR profile included acquired antibiotic resistance genes as well as chromosome point mutations. The SNP identified at position 6470 in the _gyrA_ gene (A→G transition) was confirmed using the IGV approach (Figure 3).
 
 ![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/04_mapping/IGV/gyrA_(NC_017022.1%3A6208-8679).png)
 _**Figure 3.** IGV snapshot showing the specific alignment and SNP location for gyrA or parC._
 
-![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/05_rnaseq/E745_PCA.png)
-_**Figure 4.** PCA plot illustrating the distinct clustering of transcriptomic profiles between the BHI and human serum growth conditions._
+### 4. Transcriptional Profiling (RNA-Seq)
+Moreover, principal component analysis (PCA) was performed for the global variance in gene expression, and it clearly demonstrates differences in BHI and serum media (Figure 4).
 
-Functional relationship between the genome and host adaption could be drawn through the use of transcriptomics and fitness profiling. Differential gene expression is demonstrated by the use of volcano plot in which significant up-regulation genes in relation to host adaptation were observed (Figure 5). Finally, synteny comparisons performed using BLAST and ACT showed that host-essential serum growth genes are commonly present in areas of genome plasticity, suggesting that _E. faecium_ E745 groups host essential metabolism-related genes in proximity to mobile elements (Figure 6).
+![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/05_rnaseq/E745_PCA.png)
+_**Figure 4.1.** PCA plot illustrating the distinct clustering of transcriptomic profiles between the BHI and human serum growth conditions._
+
+Functional relationship between the genome and host adaption could be drawn through the use of transcriptomics and fitness profiling. Differential gene expression is demonstrated by the use of volcano plot in which significant up-regulation genes in relation to host adaptation were observed (Figure 5).
 
 ![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/05_rnaseq/E745_Volcano_Clean.png)
-_**Figure 5.** Volcano plot displaying significantly differentially expressed genes, with key host-adaptation candidates highlighted._
+_**Figure 4.2.** Volcano plot displaying significantly differentially expressed genes, with key host-adaptation candidates highlighted._
+
+### 5. Fitness Testing (Tn-Seq)
+### 6. Genomic Synteny
+Finally, synteny comparisons performed using BLAST and ACT showed that host-essential serum growth genes are commonly present in areas of genome plasticity, suggesting that _E. faecium_ E745 groups host essential metabolism-related genes in proximity to mobile elements (Figure 6).
 
 ![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/06_synteny/ACT_Synteny_E745_vs_AUS0004_COMPLETE.png)
 _**Figure 6.** Synteny comparison plot showing the genomic context of resistance and virulence loci relative to flanking mobile elements.._
