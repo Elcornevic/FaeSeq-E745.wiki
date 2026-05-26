@@ -1,7 +1,7 @@
 # Pipeline Execution, Results & Discussion
 
 ## Methodology
-The overall approach for the _Enterococcus faecium_ E745 project involved the use of a pipeline that combined multi-omics analyses from genome assembly up to transcriptomics and fitness profiling. The first step within the pipeline consisted of pre-processing the sequences across all data types, which comprised the raw sequences derived from Illumina, Nanopore, PacBio, RNA-seq, and Tn-seq platforms. Quality checks were carried out systematically through FastQC v0.12.1-Java-17, and trimming of adapters and low-quality regions was accomplished via Trimmomatic in order to generate high-quality sequences prior to downstream analyses.
+The overall approach for the _Enterococcus faecium_ E745 project involved the use of a pipeline that combined multi-omics analyses from genome assembly up to transcriptomics and fitness profiling. The first step within the pipeline consisted of pre-processing the sequences across all data types, which comprised the raw sequences derived from Illumina, Nanopore, PacBio, RNA-seq, and Tn-seq platforms. Quality checks were carried out systematically through FastQC v0.12.1-Java-17, and trimming of adapters and low-quality regions was accomplished via Trimmomatic v0.39-Java-17 in order to generate high-quality sequences prior to downstream analyses.
 
 The process of genome reconstruction employed two approaches. The long-read assembly started with the processing of PacBio DNA sequences with Canu, followed by evaluation of the generated assembly with QUAST, BUSCO, and MUMmerplot. Meanwhile, a second approach was employed, where the assembly of nanopore sequences was done with Flye and SPAdes, followed by visualization with Bandage for validation purposes. After completing genome assembly, both structural and functional annotation were performed with the help of Prokka software, while annotation improvement was done with the help of EggNOG-mapper.
 
@@ -12,7 +12,7 @@ In both cases, the transcriptomic and fitness modules had specific mapping and q
 ### 0. Quality Control (QC) & Pre-processing
 #### Methods
 The first analysis for the raw sequences was performed using FastQC v0.12.1-Java-17. In most cases, the dataset provided (Nanopore, RNAseq, and Tnseq), the data was already pre-processed by the tutors.<br/>
-However, the raw data from Illumina was subjected to manual pre-processing using the following parameters in Trimmomatic v0.39:<br/>
+However, the raw data from Illumina was subjected to manual pre-processing using the following parameters in Trimmomatic v0.39-Java-17:<br/>
 * `Mode`: PE (Paired-End)
 * `SLIDINGWINDOW:4:15`: This scans the entire read by using a sliding window of size 4 bases; it cuts if the average quality is less than 15.
 * `MINLEN:36`: It trims off sequences shorter than 36 bases after trimming.
