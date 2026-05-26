@@ -9,6 +9,23 @@ The downstream integration analysis was categorized into three thematic modules:
 
 In both cases, the transcriptomic and fitness modules had specific mapping and quantification procedures used in the pipeline. In the case of RNA-seq, BWA was used to map the sequence reads against the genome, while the gene level counts were determined through HTseq; the data obtained were then used as the input for R-based differential expression analysis using DESeq2. Simultaneously, the Tn-Seq pipeline saw the mapping of transposon insertion sequences against the genome using BWA, as well as the determination of essential genes in human serum through featureCounts.
 
+### 0. Quality Control (QC) & Pre-processing
+#### Methods
+The first analysis for the raw sequences was performed using FastQC v0.11.9. In most cases, the dataset provided (Nanopore, RNAseq, and Tnseq), the data was already pre-processed by the tutors. However, the raw data from Illumina was subjected to manual pre-processing using the following parameters in Trimmomatic v0.39:
+Mode: PE (paired end)
+SLIDINGWINDOW:4:15: This scans the entire read by using a sliding window of size 4 bases; it cuts if the average quality is less than 15.
+MINLEN:36: It trims off sequences shorter than 36 bases after trimming.
+
+![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/01_preprocessing/illumina_trimmed/fastqc_results/Per%20base%20sequence%20quality.png)
+_**Figure 0.** Comparison of sequence quality for e745_R1_paired.fq.gz (left) and e745_R2_paired.fq.gz (right), showing high-quality distributions after trimming._
+
+### 1. Genome Assembly & Validation
+### 2. Functional Annotation
+### 3. Antimicrobial Resistance (AMR) Characterization
+### 4. Transcriptional Profiling (RNA-Seq)
+### 5. Fitness Testing (Tn-Seq)
+### 6. Genomic Synteny
+
 ## Results
 The genome assembly of _Enterococcus faecium_ E745 was successful in generating a high-quality genome assembly reference for downstream analyses. In employing the hybrid approach, the use of SPAdes generated a genome length of about 2.93 Mb, consistent with the predicted length of the bacterial genome. Validation of the genome structure through Bandage showed a clear chromosomal structure along with highly covered circular plasmids (Figure 1). Enrichment in functional classes was observed through EggNOG-mapper (Figure 2).
 
@@ -34,7 +51,7 @@ _**Figure 5.** Volcano plot displaying significantly differentially expressed ge
 ![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/06_synteny/ACT_Synteny_E745_vs_AUS0004_COMPLETE.png)
 _**Figure 6.** Synteny comparison plot showing the genomic context of resistance and virulence loci relative to flanking mobile elements.._
 
-## Discussion
+## General Discussion & Speculation
 The combined genomic and transcriptomic profiling of _Enterococcus faecium_ E745 highlights the complete range of adaptations utilized by the organism to survive and develop antibiotic resistance inside the human bloodstream. The construction of an accurate reference genome allowed the identification of the exact locations of the genes responsible for antimicrobial resistance, and the confirmation that the _vanHAX_ glycopeptide resistance operon is located on the highly replicated mobile plasmid instead of the chromosome. This location implies a very high rate of horizontal gene transfer, which plays an important role in the spread of vancomycin-resistant _Enterococcus_ (VRE) strains.
 
 Additionally, the discovery of an extremely reliable SNP at nucleotide 6470 in the _gyrA_ gene offers a structural basis for the observed fluoroquinolone resistance in this strain. The verification of these mutations through IGV aligner ensures that these mutations are not just virtual changes generated during the analysis, but actually present in the clinical isolates and thus making them resistant to the conventional treatment regimen.
