@@ -29,7 +29,7 @@ _**Table 0.1.** Phred Quality Score Distribution of Raw Forward and Reverse Read
 | **Sequence Length** | 90 bp | 90 bp |
 
 ![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/01_preprocessing/illumina_qc/Per%20base%20sequence%20quality_before.png)
-_**Figure 0.1.** Phred Quality Score Distribution of Raw Forward and Reverse Reads Prior to Trimming._
+_**Figure 0.1.** Comparison of sequence quality for E745-1.L500_SZAXPI015146-56_1_clean.fq.qz (left) and E745-1.L500_SZAXPI015146-56_2_clean.fq.qz (right), showing high-quality distributions prior trimming._
 
 #### Trimming Impact & Final Quality
 
@@ -41,6 +41,7 @@ The trimming process was highly efficient, resulting in the following statistics
 * **Dropped:** 701 (0.04%)
 Below are the final statistics for the cleaned files.
 
+_**Table 0.2.** Phred Quality Score Distribution of Raw Forward and Reverse Reads Post-Trimming._
 | Metric | Forward (R1) Clean | Reverse (R2) Clean |
 | :--- | :--- | :--- |
 | **Total Sequences** | 1,594,960 | 1,594,960 |
