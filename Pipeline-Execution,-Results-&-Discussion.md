@@ -1,9 +1,11 @@
 # Pipeline Execution, Results & Discussion
 
 ## Methodology
+
+### Summary
 The overall approach for the _Enterococcus faecium_ E745 project involved the use of a pipeline that combined multi-omics analyses from genome assembly up to transcriptomics and fitness profiling. The first step within the pipeline consisted of pre-processing the sequences across all data types, which comprised the raw sequences derived from Illumina, Nanopore, PacBio, RNA-seq, and Tn-seq platforms. Quality checks were carried out systematically through FastQC v0.12.1-Java-17, and trimming of adapters and low-quality regions was accomplished via Trimmomatic v0.39-Java-17 in order to generate high-quality sequences prior to downstream analyses.
 
-The process of genome reconstruction employed two approaches. The long-read assembly started with the processing of PacBio DNA sequences with Canu, followed by evaluation of the generated assembly with QUAST, BUSCO, and MUMmerplot. Meanwhile, a second approach was employed, where the assembly of nanopore sequences was done with Flye and SPAdes, followed by visualization with Bandage for validation purposes. After completing genome assembly, both structural and functional annotation were performed with the help of Prokka software, while annotation improvement was done with the help of EggNOG-mapper.
+The process of genome reconstruction employed two approaches. The long-read assembly started with the processing of PacBio DNA sequences with Canu v2.3, followed by evaluation of the generated assembly with QUAST v5.3.0, BUSCO v6.0.0, and MUMmerplot v4.0.1. Meanwhile, a second approach was employed, where the assembly of nanopore sequences was done with Flye v2.9.6-GCC-13.3.0 and SPAdes v4.2.0-GCC-13.3.0, followed by visualization with Bandage v0.9.0 for validation purposes. After completing genome assembly, both structural and functional annotation were performed with the help of Prokka software, while annotation improvement was done with the help of EggNOG-mapper.
 
 The downstream integration analysis was categorized into three thematic modules: antimicrobial resistance (AMR) characterization, transcriptional profiling, and fitness testing. The analysis of AMR involved alignment of the Illumina reads trimmed to the reference genome through BWA, variant calling using BCFtools, and visualization in IGV. Resistance genes acquired were detected through ResFinder while plasmids were identified via PlasmidFinder. Syntenic analysis was done through BLAST and ACT to determine the location within the genome of the resistance elements mentioned.
 
@@ -56,20 +58,46 @@ _**Figure 0.2.** Comparison of sequence quality for e745_R1_paired.fq.gz (left) 
 It was observed that the trim operation was successful with an average of 95.70% of the reads left after the trimming. It shows that the initial data was of high-quality and needed no further processing except for removing the low-quality base calls from the 3’ end. It was essential in order to avoid any false positive variants being called during downstream analyses of AMR. With the help of the sliding window approach, all the biological information from high-quality bases was retained.
 
 ### 1. Genome Assembly & Validation
-## Methodology
+#### Methodology
 In order to assemble the _Enterococcus faecium_ E745 genome, I adopted the following two methods for optimal results in terms of coverage and contiguity:
 * **Long-read Assembly:** The long reads from PacBio sequencing were assembled using the Canu v2.3 assembler with a specified genome size of 2.8 Mb and 4 threads.  
 * **Alternative Nanopore Assembly:** This step aimed at testing and examining different genomic structures through _de novo_ assembly using the Flye v2.9.6-GCC-13.3.0 assembler.  
 * **Hybrid Assembly:** The final step involves assembling the genome using SPAdes v4.2.0-GCC-13.3.0, which includes the nanopore assembly as well as the trimmed Illumina reads.
 
-## Evaluation & Quality Metrics
+#### Assembly Statistics
+The assembly quality was systematically evaluated using QUAST v5.3.0, that summarizes the performance metrics for each assembly strategy.
 
-| Metric | Canu + QUAST (PacBio) | Flye (Nanopore) | SPAdes (Hybrid) |
+_**Table 1.1.** Comparison of assembly metrics across the three applied strategies._
+| Metric | Canu + QUAST (PacBio) | Flye (Nanopore) | SPAdes + QUAST (Hybrid) |
 | :--- | :--- | :--- | :--- |
-| **Total Length** | 3,115,034 bp | 3,863,252 bp | 3,115,034 bp |
-| **# Contigs** | 10 | 83 | 10 |
-| **N50** | 2,762,475 bp | 85,332 bp | 2,762,475 bp |
-| **GC Content** | 37.80% | N/A* | 37.80% |
+| **Total Length** | 3,115,034 bp | 3,863,252 bp | 3,135,413 bp |
+| **# Contigs** | 10 | 83 | 18 |
+| **N50** | 2,762,475 bp | 85,332 bp | 488,217 bp |
+| **GC Content** | 37.80% | 41.44% | 37.66% |
+
+#### Validation
+The assembly quality was verified through BUSCO v6.0.0 by benchmarking against the _lactobacillales_odb10_ reference genome set. The results presented in the table below demonstrate that the hybrid assembly has a completeness percentage of 98.5%.
+
+_**Table 1.2.** BUSCO completeness assessment of the Canu assembly._
+| BUSCO Category | Count | Percentage |
+| :--- | :--- | :--- |
+| **Complete BUSCOs (C)** | 396 | 98.5% |
+| *-- Single-copy (S)* | 392 | 97.5% |
+| *-- Duplicated (D)* | 4 | 1.0% |
+| **Fragmented (F)** | 5 | 1.2% |
+| **Missing (M)** | 1 | 0.2% |
+| **Total groups searched (n)** | 402 | 100% |
+
+Structural integrity and synteny were confirmed through dot plot analysis generated by MUMmerplot v4.0.1 against the _Enterococcus faecium_ DO reference genome ([NC_017960.1](https://www.ncbi.nlm.nih.gov/nuccore/NC_017960.1)). Visual inspection of the assembly graph in Bandage v0.9.0 further confirmed the chromosomal structure and successfully circularized plasmids.
+
+![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/02_assembly/evaluation/e745_plot.png)
+_**Figure 1.1.** MUMmer dot plot analysis showing high synteny between the E745 hybrid assembly and the _E. faecium_ DO reference genome (NC_017960.1)._
+
+![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/09_extra_assembly/spades_hybrid/Bandage_results/DeBruijnGraph_COMPLETE.png)
+_**Figure 1.2.** Assembly graph visualization using Bandage, confirming successful circularization of genomic contigs._
+
+#### Discussion
+Assembly comparison showed that Canu assembly generated using PacBio sequencing had the best contiguity, with an N50 of 2.76 Mb and BUSCO completeness score of 98.5%. MUMmerplot results were conclusive about high synteny with the reference genome. SPAdes hybrid assembly offered a good balance between the two; however, Canu assembly performed well regarding the long-range genomic structures. GC content was consistent across all assemblies (approximately 37%-42%), thereby affirming their biological validity. Therefore, Canu assembly can be relied upon to identify chromosomes and plasmids in E745 strain.
 
 ### 2. Functional Annotation
 ### 3. Antimicrobial Resistance (AMR) Characterization
