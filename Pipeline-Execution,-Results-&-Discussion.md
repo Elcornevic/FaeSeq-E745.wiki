@@ -56,12 +56,20 @@ _**Figure 0.2.** Comparison of sequence quality for e745_R1_paired.fq.gz (left) 
 It was observed that the trim operation was successful with an average of 95.70% of the reads left after the trimming. It shows that the initial data was of high-quality and needed no further processing except for removing the low-quality base calls from the 3’ end. It was essential in order to avoid any false positive variants being called during downstream analyses of AMR. With the help of the sliding window approach, all the biological information from high-quality bases was retained.
 
 ### 1. Genome Assembly & Validation
+## Methodology
 In order to assemble the _Enterococcus faecium_ E745 genome, I adopted the following two methods for optimal results in terms of coverage and contiguity:
 * **Long-read Assembly:** The long reads from PacBio sequencing were assembled using the Canu v2.3 assembler with a specified genome size of 2.8 Mb and 4 threads.  
 * **Alternative Nanopore Assembly:** This step aimed at testing and examining different genomic structures through _de novo_ assembly using the Flye v2.9.6-GCC-13.3.0 assembler.  
 * **Hybrid Assembly:** The final step involves assembling the genome using SPAdes v4.2.0-GCC-13.3.0, which includes the nanopore assembly as well as the trimmed Illumina reads.
 
+## Evaluation & Quality Metrics
 
+| Metric | Canu + QUAST (PacBio) | Flye (Nanopore) | SPAdes (Hybrid) |
+| :--- | :--- | :--- | :--- |
+| **Total Length** | 3,115,034 bp | 3,863,252 bp | 3,115,034 bp |
+| **# Contigs** | 10 | 83 | 10 |
+| **N50** | 2,762,475 bp | 85,332 bp | 2,762,475 bp |
+| **GC Content** | 37.80% | N/A* | 37.80% |
 
 ### 2. Functional Annotation
 ### 3. Antimicrobial Resistance (AMR) Characterization
