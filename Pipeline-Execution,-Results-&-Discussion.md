@@ -11,13 +11,25 @@ In both cases, the transcriptomic and fitness modules had specific mapping and q
 
 ### 0. Quality Control (QC) & Pre-processing
 #### Methods
-The first analysis for the raw sequences was performed using FastQC v0.11.9. In most cases, the dataset provided (Nanopore, RNAseq, and Tnseq), the data was already pre-processed by the tutors. However, the raw data from Illumina was subjected to manual pre-processing using the following parameters in Trimmomatic v0.39:
-Mode: PE (paired end)
-SLIDINGWINDOW:4:15: This scans the entire read by using a sliding window of size 4 bases; it cuts if the average quality is less than 15.
-MINLEN:36: It trims off sequences shorter than 36 bases after trimming.
+The first analysis for the raw sequences was performed using FastQC v0.11.9. In most cases, the dataset provided (Nanopore, RNAseq, and Tnseq), the data was already pre-processed by the tutors.<br/>
+However, the raw data from Illumina was subjected to manual pre-processing using the following parameters in Trimmomatic v0.39:<br/>
+* `Mode`: PE (Paired-End)
+* `SLIDINGWINDOW:4:15`: This scans the entire read by using a sliding window of size 4 bases; it cuts if the average quality is less than 15.
+* `MINLEN:36`: It trims off sequences shorter than 36 bases after trimming.
+
+#### Results
+The trimming process was highly efficient, resulting in the following statistics:
+* **Input Read Pairs:** 1,666,667
+* **Both Surviving (Paired):** 1,594,960 (95.70%)
+* **Forward Only Surviving:** 70,562 (4.23%)
+* **Reverse Only Surviving:** 444 (0.03%)
+* **Dropped:** 701 (0.04%)
 
 ![alt](https://github.com/Elcornevic/FaeSeq-E745/blob/main/analyses/01_preprocessing/illumina_trimmed/fastqc_results/Per%20base%20sequence%20quality.png)
 _**Figure 0.** Comparison of sequence quality for e745_R1_paired.fq.gz (left) and e745_R2_paired.fq.gz (right), showing high-quality distributions after trimming._
+
+#### Discussion
+It was observed that the trim operation was successful with an average of 95.70% of the reads left after the trimming. It shows that the initial data was of high-quality and needed no further processing except for removing the low-quality base calls from the 3’ end. It was essential in order to avoid any false positive variants being called during downstream analyses of AMR. With the help of the sliding window approach, all the biological information from high-quality bases was retained.
 
 ### 1. Genome Assembly & Validation
 ### 2. Functional Annotation
